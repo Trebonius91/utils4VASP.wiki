@@ -9,5 +9,10 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 
 [Geometry Optimizations](https://github.com/Trebonius91/VASP4CLINT/wiki/Geometry-Optimization)
 
+[Single Point Energy](https://github.com/Trebonius91/VASP4CLINT/wiki/Singe-Point-Energy)
+
+[Ab Initio Molecular Dynamics](https://github.com/Trebonius91/VASP4CLINT/wiki/Ab-Initio-Molecular-Dynamics)
+
+
 
 In the **second part**, all **scripts and programs included into the repository are described**. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
