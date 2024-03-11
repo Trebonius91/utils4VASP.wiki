@@ -57,3 +57,48 @@ If **selective dynamcs** is activated, the keyword `Selective` must follow in li
 The **Direct** keyword indicates that _direct coordinates_ are used, i.e., the coordinates are expressed as fractions of the unit cell vectors given in lines 3 to 5. The cartesian coordinates can be obtained by multiplying the coordinate vector of each atom by the 3x3 matrix containing the unit cell vector entries as written in the lines 3 to 5. Alternatively, the **Cartesian** keyword can be given, where all atomic coordinates are expressed in Angstroms in the actual _Cartesian Coordinates_. The direct coordinates of the atoms can in this case be obtained by multiplying each coordinate vector with the _inverse_ unit cell matrix.
 
 Finally, the coordinates of all atoms follow, where the elements are allocated based on lines 6 and 7. They are either given in Angstroms (Cartesian) or in values between 0 and 1 (Direct). In both cases, the atoms can also move outside the initial unit cell (e.g., during a molecular dynamics trajectory), and reach direct values of 10 or 20 (image flags). In this case, the `modify_poscar.py` script can be used to wrap the atoms back into the initial unit cell.
+
+For the **setup of POSCAR files**, several of the scripts and programs in this repo can be used. 
+
+# 3. POTCAR
+
+The `POTCAR` file contains the precomputed PAW potentials describing the areas near the atomic cores. It is closely connected to the `INCAR` file, the elements appearing in the sixth line of the `POSCAR` file must be in the same ordering as in the `POTCAR` file.
+
+The default method of setting up a `POTCAR` is to concatenate the `POTCAR` files of the different elements, which are shipped in a folder with the VASP program package itself. If, for example, the POTCAR folder is located in `~/Software/potcar`, a `POTCAR` file for the system shown in the `POSCAR` section can be set up as follows:
+
+    touch POTCAR
+    cat ~/Software/potcar/PAW_PBE.52/Ni/POTCAR >> POTCAR
+    cat ~/Software/potcar/PAW_PBE.52/Ga/POTCAR >> POTCAR
+    cat ~/Software/potcar/PAW_PBE.52/H/POTCAR >> POTCAR
+    cat ~/Software/potcar/PAW_PBE.52/C/POTCAR >> POTCAR
+
+The `cat` command is better than a direct copying (also in the case of just one element), since problems with write-protection etc. of the files can appear. 
+
+For each element, several different `POTCAR` files can exist! A full list of the `POTCAR` files can be found in the [VASP wiki](https://www.vasp.at/wiki/index.php/Available_PAW_potentials). For gallium, according to the VASP wiki, there exist three different POTCARs: Ga, Ga_d, Ga_h. The first one (Ga) only contains the outer p electrons, where Ga_d also contains the d-electrons of the shell below. This leads to a larger number of explicit elections (and of bands to calculate) and to a larger cutoff (283 eV instead of 135 eV), since regions nearer to the core with larger fluctuations of the wave function need to be described by the plane waves.
+In our calculations, we mostly use the variant with the smallest number of electrons.
+
+A once generated `POTCAR` file can be mostly treated black-box. There are two exceptions:
+
+* Check the `ENMAX` values to control that the correct `ENCUT` is chosen in the `INCAR` file. The `ENCUT` must at least be equal to the largest `ENMAX` value within the whole `POTCAR` file! If unit cell relaxations are done, the `ENCUT` value should be 25-30% higher than the largest `ENMAX` value. 
+* Change the `POMASS` value if different isotopes of an element shall be calculated during a molecular dynamics calculation. If, for example, a machine learning force field for gaseous hydrogen shall be trained, it is useful to change the given `POMASS = 1.000` in the 12th line of the H `POTCAR` file to, e.g., `POMASS = 5.000`, leading to a mass of 5 u and a slower vibration of the H-H modes.
+
+# KPOINTS
+
+The file with information about the reciprocal space integration in periodic lattices. First, one should consider, in which direction the electronic structure of the system is actually periodic. For single molecules in an empty cell, only the Γ point must be sampled. The, the `KPOINTS` has the following appearance:
+
+    K-Points
+    0
+    Gamma
+    1 1 1
+    0 0 0 
+
+If an adsorbate molecule on a metal surface shall be treated (where the surface usually is parallel to the x-y (or a-b) plane), no explicit consideration of the periodicity in z (or c) direction is needed, leading to, e.g., a 3x3x1 grid:
+
+    K-Points
+    0
+    Gamma
+    3 3 1
+    0 0 0 
+
+For most applications, the k-point grid should be centered at the Γ point (keyword `Gamma` in the third line). The number of k-points in each coordinate should be thoroughly benchmarked if a completely new system is treated (e.g., by comparing energies or band structures of calculations with increasing k-point numbers).
+In general, the number of k-points per axis is inversely proportional to the length of this axis. If, e.g., the a axis is 20 Å long and the b-axis is only 7 Å long and we are handling with a surface-slab, a good choice might be 2x6x1 k-points.
