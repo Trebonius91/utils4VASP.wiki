@@ -33,3 +33,4 @@ For NpT dynamics it is usually desirable to keep the shape of the simulation cel
     S  0  0  0  1  0 -1 0
     S  0  0  0  0  1 -1 0
 
+For NpT simulations of large systems, it might occur that the application of the simulation box contraints leads to problems, resulting in errors like: ` Error: RATTLE_vel algorithm did not converge!`. In this case, vary `LANGEVIN_GAMMA`, `LANGEVIN_GAMMA_L` and `PMASS` until it works.
