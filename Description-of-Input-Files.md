@@ -4,7 +4,7 @@ Here, a short introduction is given to the general contents and layouts of the f
 
 The keywords for the calculation must be given as upper case identifiers, followed by a space, an equal sign, a space and the value of the variable: `WORD = VALUE`. It is advisable to add most of the following keywords to each calculation (although there exist default values for most of them, if they are not listed in the `INCAR` file) and think about their values for the current system.
 
-* `SYSTEM =  [name]` Identifying name for the calculation
+* **`SYSTEM =  [name]`** Identifying name for the calculation
 * `PREC = Normal` Sufficient for molecular dynamics trajectories and most geometry optimizations. For energy or property calculations (DOS, band structure, STM, ...), `PREC = Accurate` should be used.
 * `GGA = PE` The usual PBE GGA DFT functional (used for most of our applications)
 * `NCORE = [number]` Number of CPUs per orbital, should always be a divider of the available number of CPUs per node on which you do the calculation (e.g., the node has 72 cores, `NCORE = 18` could be a good choice). For very small systems, strange convergence issues (such as `subspace is not hermitian!` or `no DFT gridpoints available!`. This is mostly due to a too large number of CPUs. Decrease the total CPU number (and `NCORE`) in such a case!
