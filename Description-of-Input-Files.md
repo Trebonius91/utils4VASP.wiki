@@ -23,3 +23,37 @@ The keywords for the calculation must be given as upper case identifiers, follow
 * **`LCHARG = .FALSE.`** No charge densities are written to `CHGCAR` or `CHG`. Also default for memory saving, only needed for band structures, Bader charges, STM pictures, charge densities, etc.
 * **`ISYM = [number]`** Which kind of symmetry will be used in the calculation. For molecular dynamics simulations, `ISYM = -1` should be set in order to explore the full possible configuration space and for frequency calculations to avoid strange errors.
 
+# 2. POSCAR
+
+In the following, a `POSCAR` file for a liquid surface + adsorbate system is shown.
+
+      Ethylene on GaxNi
+       1.00000000000000
+        16.8000000000000007    0.0000000000000000    0.0000000000000000
+         0.0000000000000000   16.8000000000000007    0.0000000000000000
+         0.0000000000000000    0.0000000000000000   32.0000000000000000
+       Ni   Ga   H    C
+        1   179     4     2  
+    Selective
+    Direct
+      0.4401850720183311  0.5238825428341128  0.3521766561531592  T T T
+      0.1937295231910164  0.9105475427435126  0.1288196838077396  F F F
+      0.9672328401478797  0.0562122444305433  0.0952092871570915  F F F
+      0.9877192681027167  0.0507876003911017  0.1908843125036520  F F F
+     ....
+      0.5432764891825791  0.5384129105162143  0.4704130883460799  T T T
+      0.5431780772189526  0.4585775872518857  0.4708784724342397  T T T
+
+The first line is always a **comment**, which can be chosen arbitrarily. 
+
+The second line contains a **global scaling factor**, which will be automatically applied on the unit cell vectors and cartesian coordinates. It is advisable to keep it always at `1.0`, since the coordinates can be read and interpreted much harder with a scaling applied. All scripts in this repository assume a scaling factor of 1.0.
+
+The unit cell coordinate system given in the next three lines defines the periodicity of the system and the shape of its unit cell. 
+
+Then, the **list of elements** follows. Atoms always should be ordered by element. For each symbol, one entry in the `POTCAR` file is needed (see below). The numbers in the next line indiecate how many atoms of each element in the list are present in the `POSCAR` file. Here, one Ni atom is followed by 179 Ga atoms, 4 H and 2 atoms.
+
+If **selective dynamcs** is activated, the keyword `Selective` must follow in line eight. Withz this, each degree of freedom in the system can either be frozen or movable. Frozen degrees of freedom (a, b or c axis) are indicated with a _False_ flag (`F`), movable ones with a _True_ flag (`T`). The flags must then follow the coordinates of each atom, with three flags per atom. If no selective dynamics is desired, simply remove this line completely (or set all flags to `T`).
+
+The **Direct** keyword indicates that _direct coordinates_ are used, i.e., the coordinates are expressed as fractions of the unit cell vectors given in lines 3 to 5. The cartesian coordinates can be obtained by multiplying the coordinate vector of each atom by the 3x3 matrix containing the unit cell vector entries as written in the lines 3 to 5. Alternatively, the **Cartesian** keyword can be given, where all atomic coordinates are expressed in Angstroms in the actual _Cartesian Coordinates_. The direct coordinates of the atoms can in this case be obtained by multiplying each coordinate vector with the _inverse_ unit cell matrix.
+
+Finally, the coordinates of all atoms follow, where the elements are allocated based on lines 6 and 7. They are either given in Angstroms (Cartesian) or in values between 0 and 1 (Direct). In both cases, the atoms can also move outside the initial unit cell (e.g., during a molecular dynamics trajectory), and reach direct values of 10 or 20 (image flags). In this case, the `modify_poscar.py` script can be used to wrap the atoms back into the initial unit cell.
