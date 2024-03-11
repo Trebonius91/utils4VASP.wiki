@@ -1,7 +1,9 @@
-Welcome to the VASP4CLINT wiki!
+## Welcome to the VASP4CLINT wiki!
 
 
-In the first part, a short overview of different calculation types that we are doing with VASP is given. For them, some tips concerning common errors or the optimization of calculation speed are given. 
+In the **first part**, a short **overview of different calculation types** that we are doing with VASP is given. 
+It includes some tips which we found to be useful over the last years.
+The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is of course still the main reference, but this overview could be really helpful if you just want to setup quick a new calculation of a certain kind and want to know what exactly needs to be done for this.
 
 [Description of Input Files](https://github.com/Trebonius91/VASP4CLINT/wiki/Description-of-Input-Files)
 
