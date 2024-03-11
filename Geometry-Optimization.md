@@ -1,18 +1,6 @@
 For geometry optimizations, all settings from the [Description of Input Files](https://github.com/Trebonius91/VASP4CLINT/wiki/Description-of-Input-Files) page can be used. Besides them, some others must be added.
 
-Unfortunately, a geometry optimization with VASP can be challenging, especially if large systems periodic with many smooth degrees of freedom (e.g., long alkyl chains adsorbed on a meta surface) are treated. 
-
-# Tricks 
-
-Some tricks on the trade might help here, if you :
-
-* Use selective dynamics and set as many degrees as freedom as possible to frozen (`F F F`), but not the atoms that are crucial for the properties of interest. Usually, lower layers of a metal surface are frozen if an adsorption shall be calculated. The script `build_adsorbates.py` has an option included to freeze all subtrate atoms that are far enough away from any of the adsorbate atoms.
-
-* Use a large number of ionic steps (see below). Even if the progress of a calculation seems to be nonexistent, it often happens that after 100-200 steps of stagnation, the deciding last movement occurs. The total number of steps might then exceed 1000 or more. If you do your calculations on a cluster with limited walltime, the script `opt_long.sh` might be ideal for you.
-
-* Raise the plane wave cutoff (`ENCUT`) of the calculation, e.g., to 600 instead of 400 eV for a systems containing hydrocarbons.
-
-* Raise the `NELMIN` number to 8 or more. It might happen that the system is trapped and the SCF always converges after 2-3 cycles but nothing goes forward. This change can sometimes release the system.
+Unfortunately, a geometry optimization with VASP can be challenging, especially if large systems periodic with many smooth degrees of freedom (e.g., long alkyl chains adsorbed on a meta surface) are treated. Therefore, a separate **Tricks** section has been added after the **Settings** session.
 
 
 # Settings
@@ -33,3 +21,14 @@ The following list gives a keywords that should be added to an `INCAR` file besi
 
 * **`ISYM = [-1 or 2]`**  For systems without clear symmetry (most large molecular or adsorbate systems), the symmetry should be turned off (`ISYM = -1`). For highly symmetric systems such as clean metal surfaces, the parameter should be set to (`ISYM = 2`).
  
+# Tricks 
+
+Some tricks on the trade might help here, if you :
+
+* Use selective dynamics and set as many degrees as freedom as possible to frozen (`F F F`), but not the atoms that are crucial for the properties of interest. Usually, lower layers of a metal surface are frozen if an adsorption shall be calculated. The script `build_adsorbates.py` has an option included to freeze all subtrate atoms that are far enough away from any of the adsorbate atoms.
+
+* Use a large number of ionic steps (see below). Even if the progress of a calculation seems to be nonexistent, it often happens that after 100-200 steps of stagnation, the deciding last movement occurs. The total number of steps might then exceed 1000 or more. If you do your calculations on a cluster with limited walltime, the script `opt_long.sh` might be ideal for you.
+
+* Raise the plane wave cutoff (`ENCUT`) of the calculation, e.g., to 600 instead of 400 eV for a systems containing hydrocarbons.
+
+* Raise the `NELMIN` number to 8 or more. It might happen that the system is trapped and the SCF always converges after 2-3 cycles but nothing goes forward. This change can sometimes release the system.
