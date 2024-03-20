@@ -7,7 +7,7 @@ To calculate a Hessian, add the following keywords to a standard `INCAR` file (s
 * **`IBRION = 5`** Activates a numerical frequency calculation
 * **`POTIM = 0.015`** The standard degree of freedom numerical elongation, should almost always work well.
 * **`LDIPOL = .TRUE.`** Activates the dipole moment corrections (for IR intensities!)
-* **`IDIPOL = 3/4´** For surface slabs (z-axis = surface normal), this need to be set to `3`, for isolated molecules in the gas phase, `4` must be set.
+* **`IDIPOL = 3/4`** For surface slabs (z-axis = surface normal), this need to be set to `3`, for isolated molecules in the gas phase, `4` must be set.
 * **`DIPOL = 0.5 0.5 0.5`** A location within the unit cell (direct coordinates) for the dipol correction. The center (0.5..) is the default, but might lead to **SCF convergence problems!**. If this happens, change the location somewhat, e.g., to `0.4 0.6 0.3`. 
 * **`ISYM = -1`** Switch off symmetry completely (will be broken anyways due to the small numerical elongations). This is required, if the calculation is ran on more than one CPU node, else strange errors (changing of k-points sets) will occur after the first single point!
 
