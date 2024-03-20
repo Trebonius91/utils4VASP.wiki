@@ -5,18 +5,12 @@ In the **first part**, a short **overview of different calculation types** that 
 It includes some tips which we found to be useful over the last years.
 The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is of course still the main reference, but this overview could be really helpful if you just want to setup quick a new calculation of a certain kind and want to know what exactly needs to be done for this.
 
-[Description of Input Files](https://github.com/Trebonius91/VASP4CLINT/wiki/Description-of-Input-Files)
-
-[Geometry Optimizations](https://github.com/Trebonius91/VASP4CLINT/wiki/Geometry-Optimization)
-
-[Single Point Energy](https://github.com/Trebonius91/VASP4CLINT/wiki/Singe-Point-Energy)
-
-[Ab Initio Molecular Dynamics](https://github.com/Trebonius91/VASP4CLINT/wiki/Ab-Initio-Molecular-Dynamics)
-
-[Normal Modes and IR Spectrum](https://github.com/Trebonius91/VASP4CLINT/wiki/Normal-Modes-and-IR-Spectrum)
-
-[Implicit Solvation](https://github.com/Trebonius91/VASP4CLINT/wiki/Implicit-Solvation)
-
-[Gibbs Free Energies](https://github.com/Trebonius91/VASP4CLINT/wiki/Gibbs-Free-Energies)
+* [Description of Input Files](https://github.com/Trebonius91/VASP4CLINT/wiki/Description-of-Input-Files)
+* [Geometry Optimizations](https://github.com/Trebonius91/VASP4CLINT/wiki/Geometry-Optimization)
+* [Single Point Energy](https://github.com/Trebonius91/VASP4CLINT/wiki/Singe-Point-Energy)
+* [Ab Initio Molecular Dynamics](https://github.com/Trebonius91/VASP4CLINT/wiki/Ab-Initio-Molecular-Dynamics)
+* [Normal Modes and IR Spectrum](https://github.com/Trebonius91/VASP4CLINT/wiki/Normal-Modes-and-IR-Spectrum)
+* [Implicit Solvation](https://github.com/Trebonius91/VASP4CLINT/wiki/Implicit-Solvation)
+* [Gibbs Free Energies](https://github.com/Trebonius91/VASP4CLINT/wiki/Gibbs-Free-Energies)
 
 In the **second part**, all **scripts and programs included into the repository are described**. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
