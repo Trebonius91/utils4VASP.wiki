@@ -12,5 +12,10 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 * [Normal Modes and IR Spectrum](https://github.com/Trebonius91/VASP4CLINT/wiki/Normal-Modes-and-IR-Spectrum)
 * [Implicit Solvation](https://github.com/Trebonius91/VASP4CLINT/wiki/Implicit-Solvation)
 * [Gibbs Free Energies](https://github.com/Trebonius91/VASP4CLINT/wiki/Gibbs-Free-Energies)
+* [External Electric Fields](https://github.com/Trebonius91/VASP4CLINT/wiki/External-Electric-Fields)
+* [Density of States](https://github.com/Trebonius91/VASP4CLINT/wiki/Density-of-States)
+* [Band Structure](https://github.com/Trebonius91/VASP4CLINT/wiki/Band-Structure)
+
+
 
 In the **second part**, all **scripts and programs included into the repository are described**. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
