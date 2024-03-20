@@ -8,9 +8,9 @@ After installing it, only single point energies can be calulated with solvation,
 In order to calculate the solvation energy of a structure, two calculations must be done:
 
 1. Do a **usual single point calculation** (with high accuracy, etc., see [here](https://github.com/Trebonius91/VASP4CLINT/wiki/Singe-Point-Energy)), and activate `LWAVE = .TRUE.` (wave function will be written to file `WAVECAR`)
-2. Do a second single point calculation with the same settings as above, but with the following additional keywords:
-* **`ISTART = 1`** The orbitals are read in from the `WAVECAR` file.
-* **`LSOL = .TRUE.`** Activates the solvation calculation
-* **`EB_k = [value]`** Relative permittivity of the solvent (e.g., for water: `EB_k = 78.4`). The value for the desired solvent should be taken from literature.
+2. Do a **econd single point calculation** with the same settings as above, but with the following **additional keywords**:
+  * **`ISTART = 1`** The orbitals are read in from the `WAVECAR` file.
+  * **`LSOL = .TRUE.`** Activates the solvation calculation
+  * **`EB_k = [value]`** Relative permittivity of the solvent (e.g., for water: `EB_k = 78.4`). The value for the desired solvent should be taken from literature.
 
 After doing both calculations, note the final energy of both, the energy difference then is the solvation energy.
