@@ -20,3 +20,5 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 
 
 In the **second part**, all **scripts and programs included into the repository are described**. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
+
+* [mlff_select](https://github.com/Trebonius91/VASP4CLINT/wiki/mlff_select)
