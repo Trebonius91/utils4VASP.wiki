@@ -74,7 +74,7 @@ Further, **cutoff radii** can be changed, which also will have an influence on t
 
 Unfortunately, selection calculations **cannot be restarted**. Especially for large number of configurations (`ML_MCONF`) the selection calculation can take several days, imposing a serious problem if done on a calculation cluster with walltime limit.
 
-In order to avoid that and also to make other types of calculations like the combination of several `ML_AB` files possible, we have developed the program **mlff_select** ([see wiki page](add link)).
+In order to avoid that and also to make other types of calculations like the combination of several `ML_AB` files possible, we have developed the program **mlff_select** ([see wiki page](https://github.com/Trebonius91/VASP4CLINT/wiki/mlff_select)).
 With this, the reselection can be accelerated significantly, to usually less than one hour, and arbitrarily large and complicated training sets can be processed.
 
 # Generate a fast ML-FF
