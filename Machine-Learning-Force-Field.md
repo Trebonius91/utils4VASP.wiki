@@ -77,7 +77,7 @@ Unfortunately, selection calculations **cannot be restarted**. Especially for la
 In order to avoid that and also to make other types of calculations like the combination of several `ML_AB` files possible, we have developed the program **mlff_select** ([see wiki page](add link)).
 With this, the reselection can be accelerated significantly, to usually less than one hour, and arbitrarily large and complicated training sets can be processed.
 
-** Generate a fast ML-FF
+# Generate a fast ML-FF
 
 Although on-the-fly learning and reselection calculations generate `ML_FF` files, these are usually less suited for actual production calculations, since their application is way too slow.
 
@@ -91,7 +91,7 @@ The optional keywords are set automatically be the `ML_MODE` keyword.
 
 This calculation usually only takes some minutes to some hours in the worst case and produces a `ML_FFN` file which can be used for production runs.
 
-** Apply a ML-FF
+# Apply a ML-FF
 
 After on-the-fly learning, optional reselection and fitting to a fast ML-FF, production runs without any DFT calculations can be done.
 Here, **always the fast ML-FF** should be used!
@@ -103,6 +103,7 @@ Further, the main ML-FF flags need to be activated in the `INCAR` file:
 
 * **`ML_LMLFF = .TRUE.`** Activates machine learning
 * **`ML_LFAST = .TRUE.`** Activates fast ML-FFs
+* **`ML_IALGO_LINREG = 4`** Always needed for fast ML-FFs, else, an error is thrown!
 
 All other settings (number of basis functions and configurations, cutoffs) depend on the current force field. They can be checked by looking at the header line of the ML-FF file (which, apart from the first line, is a binary file).
 
@@ -114,5 +115,17 @@ and a complete list of all relevant keywords and information (number of elements
 
     ML_FF 0.2.1 binary { "date" : "2023-08-03T10:45:54.138", "ML_LFAST" : True, "ML_DESC_TYPE" :   0, "types" : [ "Ga", "Pt" ], "training_structures" : 4619, "local_reference_cfgs" : [ 5500, 5437 ], "descriptors" : [ 476, 476 ], "ML_IALGO_LINREG" : 4, "ML_RCUT1" :  5.0000E+00, "ML_RCUT2" :  5.0000E+00, "ML_W1" :  1.0000E-01, "ML_SION1" :  5.0000E-01, "ML_SION2" :  5.0000E-01, "ML_LMAX2" : 3, "ML_MRB1" : 12, "ML_MRB2" : 8, "ML_IWEIGHT" : 3, "ML_WTOTEN" :  1.0000E+00, "ML_WTIFOR" :  1.0000E+00, "ML_WTSIF" :  1.0000E+00 
 
-If you
+Optionally, all keywords can also be set in the `INCAR`, e.g.:
+
+* **`ML_MCONF = 5000`**
+* **`ML_MB = 5500`**
+* **`ML_RCUT1 = 5.0`**
+* **`ML_RCUT2 = 5.0`**
+
+Besides these PES-specific keywords, it is often helpful to **reduce the output** which can become really huge for long MD trajectories. 
+Useful settings are:
+
+* **`ML_OUTPUT_MODE = 0`** Reduced output in each time step (e.g., no radial distribution functions)
+* **`ML_OUTBLOCK = [number]`** Only each N'th frame is printed out in `OUTCAR` and `XDATCAR`. Values between 10 and 50 might be useful.
+
     
