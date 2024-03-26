@@ -1,10 +1,10 @@
 The new Machine Learning Force field (ML-FF) within VASP allows for the on-the-fly generation of force fields from AIMD trajectories. 
 In total, four different calculation modes are available:
 
-1. **On-the-fly training**: Generate a new training set and a force field.
-2. **Reselection of local reference configurations** from a given training set.
-3. **Generation of a  fast ML-FF** from a given trainset.
-4. **Application of a generated ML-FF**, either MD calculations or geometry optimizations.
+1. **On-the-fly training** ([here](https://github.com/Trebonius91/VASP4CLINT/wiki/Machine-Learning-Force-Field#on-the-fly-training)): Generate a new training set and a force field.
+2. **Reselection of local reference configurations** ([here](https://github.com/Trebonius91/VASP4CLINT/wiki/Machine-Learning-Force-Field#reselection-of-training-set-data)) from a given training set.
+3. **Generation of a  fast ML-FF** ([here](https://github.com/Trebonius91/VASP4CLINT/wiki/Machine-Learning-Force-Field#reselection-of-training-set-data)) from a given trainset.
+4. **Application of a generated ML-FF** ([here](https://github.com/Trebonius91/VASP4CLINT/wiki/Machine-Learning-Force-Field#apply-a-ml-ff)), either MD calculations or geometry optimizations.
 
 # On The Fly Training
 
