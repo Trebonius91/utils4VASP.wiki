@@ -1,4 +1,4 @@
-This program enables fast and fully controlled selections of basis sets for VASP machine-learning force fields. Further, training sets of several on-the-fly learning can be combined (_a more detailed description with example applications will soon follow as part of a new paper currently in preparation_).
+This program enables fast and fully controlled selections of basis sets (list of local reference configurations) for VASP machine-learning force fields. Further, training sets of several on-the-fly learning can be combined (_a more detailed description with example applications will soon follow as part of a new paper currently in preparation_).
 
 It takes one or several **`ML_AB` files** and writes a new file **`ML_AB_sel`**, which can be used for subsequent generations of ML-FFs (see [here](https://github.com/Trebonius91/VASP4CLINT/wiki/Machine%E2%80%90Learning-Force-Fields#generate-a-fast-ml-ff)).
 
