@@ -9,6 +9,7 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 * [Geometry Optimizations](https://github.com/Trebonius91/VASP4CLINT/wiki/Geometry-Optimization)
 * [Single Point Energy](https://github.com/Trebonius91/VASP4CLINT/wiki/Singe-Point-Energy)
 * [Ab Initio Molecular Dynamics](https://github.com/Trebonius91/VASP4CLINT/wiki/Ab-Initio-Molecular-Dynamics)
+* [Machine-Learning Force Fields](https://github.com/Trebonius91/VASP4CLINT/wiki/Machine%E2%80%90Learning-Force-Fields)
 * [Normal Modes and IR Spectrum](https://github.com/Trebonius91/VASP4CLINT/wiki/Normal-Modes-and-IR-Spectrum)
 * [Implicit Solvation](https://github.com/Trebonius91/VASP4CLINT/wiki/Implicit-Solvation)
 * [Gibbs Free Energies](https://github.com/Trebonius91/VASP4CLINT/wiki/Gibbs-Free-Energies)
