@@ -1,6 +1,13 @@
-This program enables fast and fully controlled selections of basis sets for VASP machine-learning force fields. Further, training sets of several on-the-fly learning can be combined.
+This program enables fast and fully controlled selections of basis sets for VASP machine-learning force fields. Further, training sets of several on-the-fly learning can be combined (_a more detailed description with example applications will soon follow as part of a new paper currently in preparation_).
 
 It takes one or several **`ML_AB` files** and writes a new file **`ML_AB_sel`**, which can be used for subsequent generations of ML-FFs (see [here](https://github.com/Trebonius91/VASP4CLINT/wiki/Machine%E2%80%90Learning-Force-Fields#generate-a-fast-ml-ff)).
+
+The objective of the program is to select a diverse as possible subset of atoms in the given configurations as basis functions. In order to accelerate the process, three different selections with increasing complexity are done:
+
+1. The atoms are sorted into bins according to the number of neighbors in their environments within the cutoff. All atoms with 20 neighbors are sorted into one bin, all atoms with 21 atoms are sorted into the next bin, and so forth. With this, e.g., atoms at the surface of a slab or in different regions of a gas phase are separated from those of bulk systems.
+2. Each neighborhood number bin is subdivided into bins based on the neighborhood diversity. This diversity is calculated by multiplying the number of atoms of each element within the environment. If, e.g., 16 Ga atoms, 4 Pt atoms and 3 H atoms are within an environment of an atom, its neighborhood diversity would be 16*4*3=192. Given by the keyword `-neigh_classes`, the number of these bins is defined and the atoms are sorted into them with rising diversity. The chosen total number of basis functions per element is now divided and allocated to the different resulting bins.
+3. Each neighborhood-diversity bin is analyzed by hierarchial cluster analysis of radial and angular distribution functions. The overlap integral matrix of both functions is obtained by calculating the integrals for all pairs of atoms within the bin. Depending on the total number of basis functions allocated to this bin, one atom of each cluster in the respective hierarchy layer of the clustering (where the total number of clusters is equal to the number of available basis functions) is chosen for the final basis set.
+4. Additionally, a predefined fraction of atoms is chosen from gradient norm outliers and from rare neighborhoods. 
 
 The program offers a number of keywords, which need to be given as command line arguments, e.g.:
 
