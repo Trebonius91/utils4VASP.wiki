@@ -49,3 +49,70 @@ The last `ctifor_new` value needs to be taken (2.31027590E-02) and given as keyw
 Further, the start temperature `TEBEG` must be recalculated based on the fraction of the total trajectory already sampled.
 
 #  Reselection of Training Set Data
+
+If a learning has been finished, all relevant training set information is stored into the `ML_ABN` file. 
+In the header section of this file, a long list of _basis functions_ is noted. This is a collection of all atoms that are included into the actual ML-FF parametrization. The environments around those atoms (within the chosen cutoff) are the reference environments compared with the actual structure during the ML-FF application.
+
+It is possible to reselect this list from the given structures within a `ML_AB` file. For this take the input files of a ML-FF on-the-fly learning calculation and rename the obtained `ML_ABN` file to `ML_AB`. Then, change the `ML_MODE` keyword in the `INCAR` file:
+
+* **`ML_MODE = Select`** Activates the selection mode
+* **`NSW = 1`** Only one energy evaluation (optional)
+* **`ML_CDOUB = 4`** Error threshold multiplier (optional)
+
+The optional settings are set automatically by the `ML_MODE` keyword.
+If nothing else is changed, the reselection will just select the same set of basis functions. 
+
+A common approach is to **raise the number of basis functions**, which often needs to much memory if done in the on-the-fly learning. 
+One could for example raise the number of basis functions `ML_MB` from 3000 in an on-the-fly learning to 8000 in the reselection:
+
+* **`ML_MB = 8000`**
+
+Further, **cutoff radii** can be changed, which also will have an influence on the basis function selection. The respective keywords are:
+
+* **`ML_RCUT1 = [value]`** The radial cutoff in Angstrom
+* **`ML_RCUT2 = [value]`** The angular cutoff in Angstrom
+
+Unfortunately, selection calculations **cannot be restarted**. Especially for large number of configurations (`ML_MCONF`) the selection calculation can take several days, imposing a serious problem if done on a calculation cluster with walltime limit.
+
+In order to avoid that and also to make other types of calculations like the combination of several `ML_AB` files possible, we have developed the program **mlff_select** ([see wiki page](add link)).
+With this, the reselection can be accelerated significantly, to usually less than one hour, and arbitrarily large and complicated training sets can be processed.
+
+** Generate a fast ML-FF
+
+Although on-the-fly learning and reselection calculations generate `ML_FF` files, these are usually less suited for actual production calculations, since their application is way too slow.
+
+The new **fast mode** avoids this problem. To generate a fast ML-FF, copy all input files from an on-the-fly learning or selection calculation and add the following keywords to the `INCAR` file:
+
+* **`ML_MODE = Refit`** Activates the refitting to a fast ML-FF
+* **`ML_LFAST = .True.`** A fast ML-FF will be generated (optional)
+* **`NSW = 1`** Only one energy evaluation (optional)
+
+The optional keywords are set automatically be the `ML_MODE` keyword.
+
+This calculation usually only takes some minutes to some hours in the worst case and produces a `ML_FFN` file which can be used for production runs.
+
+** Apply a ML-FF
+
+After on-the-fly learning, optional reselection and fitting to a fast ML-FF, production runs without any DFT calculations can be done.
+Here, **always the fast ML-FF** should be used!
+
+Both [geometry optimizations](https://github.com/Trebonius91/VASP4CLINT/wiki/Geometry-Optimization) and [molecular dynamics simulations](https://github.com/Trebonius91/VASP4CLINT/wiki/Ab-Initio-Molecular-Dynamics) can be done. All usual settings for those calculations should be adopted from usual DFT calculations first (without the electronic structure keywords).
+
+Besides the usual input files (`INCAR`, `POTCAR`, `KPOINTS` and `POSCAR`), the `ML_FF` file needs to be present as well!
+Further, the main ML-FF flags need to be activated in the `INCAR` file:
+
+* **`ML_LMLFF = .TRUE.`** Activates machine learning
+* **`ML_LFAST = .TRUE.`** Activates fast ML-FFs
+
+All other settings (number of basis functions and configurations, cutoffs) depend on the current force field. They can be checked by looking at the header line of the ML-FF file (which, apart from the first line, is a binary file).
+
+Simply type
+
+    head -1 ML_FF
+
+and a complete list of all relevant keywords and information (number of elements, basis functions per element etc.) is printed:
+
+    ML_FF 0.2.1 binary { "date" : "2023-08-03T10:45:54.138", "ML_LFAST" : True, "ML_DESC_TYPE" :   0, "types" : [ "Ga", "Pt" ], "training_structures" : 4619, "local_reference_cfgs" : [ 5500, 5437 ], "descriptors" : [ 476, 476 ], "ML_IALGO_LINREG" : 4, "ML_RCUT1" :  5.0000E+00, "ML_RCUT2" :  5.0000E+00, "ML_W1" :  1.0000E-01, "ML_SION1" :  5.0000E-01, "ML_SION2" :  5.0000E-01, "ML_LMAX2" : 3, "ML_MRB1" : 12, "ML_MRB2" : 8, "ML_IWEIGHT" : 3, "ML_WTOTEN" :  1.0000E+00, "ML_WTIFOR" :  1.0000E+00, "ML_WTSIF" :  1.0000E+00 
+
+If you
+    
