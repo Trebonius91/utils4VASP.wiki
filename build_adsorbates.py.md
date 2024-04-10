@@ -31,7 +31,7 @@ The script is able to place three kinds of structures on adsorbates (_all specif
 
 After executing, the combined structure is written to `POSCAR`.
 
-Further, a list of more advanced commands is available for special needs:
+Further, a list of more **advanced commands** is available for special needs:
 
 * **`-select_dist`** Selective dynamics will be activated for the combined systems and only atoms of the substrate near enough to any adsorbate atom will be activated (`T T T`), all others will be frozen (`F F F`). Since the VASP geometry optimization gets more complicated the more atoms (or degrees of freedom) are activated, it might be useful to activate this option for large systems.
 * **`-random`** If more or less random adsorption structures shall be generated, this option might be useful. The `adsorb_list.dat` file must be given in the usual way, but the angles will now be set totally by chance, and the given x,y and z coordinates will be increased or decreased by up to 0.5 Ang. ("position uncertainty").
