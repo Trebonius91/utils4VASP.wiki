@@ -45,4 +45,25 @@ such that two carbon species are now present. Per convention, the last species (
 
     cat /location/potcar/PAW_PBE.52/C/POTCAR >> POTCAR
 
-test}
+* **`CLN = [number]`** The main quantum number N of the excited electron. (1: first shell, 2: second shell, ...)
+* **`CLL = [number]`** The angular quantum number L of the excited electron (0: s, 1: p, 2: d, ...)
+* **`CLZ = 0.5`** The number of electrons to be excited from the respective orbital. In practice, mostly a "half" electron is used. 
+
+After performing the calculation, open the `OUTCAR` file and search for the core level energy line (as for initial state).
+Now look for the chosen orbital and take its energy as final state energy. The energy of this electron will usually be significantly different from other electrons in similar orbitals, since only this has been (partly) removed!
+The energies of all other noted orbitals are useless! Therefore, a separate final state calculation must be done for every atom/orbital of interest!
+
+# Comparing to Experiment
+
+The absolute values of initial state and final state core level energies obtained by VASP are not useful for direct comparison to experiment.
+First, the energy scale must be changed. 
+Apply the formula:
+
+    E(corelevel) = -(E(output) - E(Fermi))
+
+The Fermi energy `E(Fermi)` can be found by searching in the `OUTCAR` file:
+
+    grep "Fermi energy" OUTCAR
+
+The resulting core level energies are now positive as, e.g., XPS measurements, but still cannot be compared to experiment. Instead, we only calculate the **core level shift** relative to a given reference state.
+Therefore, two calculations need to be done for each core level energy: The actual system and an elementary reference state, e.g., graphene or diamond for carbon. The energy difference can then be compared to shifts of XPS peaks (where the peak positions of elementary reference states are usually known).
