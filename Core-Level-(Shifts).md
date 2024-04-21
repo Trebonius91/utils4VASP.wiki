@@ -30,6 +30,7 @@ The following keywords must be added to a usual single point calculation to init
 * {**`CLNT = [number]`** The number of the species which shall be exited (with respect to the element header line in the [POSCAR file](https://github.com/Trebonius91/VASP4CLINT/wiki/Description-of-Input-Files#2-poscar)). 
 Since only one atom shall be considered, a new species must be defined. This species will usually be located at the end of the elements list. 
 To do this, `POSCAR` and `POTCAR` must be changed. 
+
 In POSCAR, change the header, for example like this:
 
      Ni  Ga  H  C
