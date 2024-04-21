@@ -7,7 +7,7 @@ For final state core levels, it is important that the unit cell is large enough 
 
 # Initial State
 
-{The energies of the core level electrons are calculated in the actual system before any excitation takes place (therefore: initial state).
+The energies of the core level electrons are calculated in the actual system before any excitation takes place (therefore: initial state).
 To perform such a calculation, only add:
 
 * **` ICORELEVEL = 1`** 
@@ -27,7 +27,7 @@ The energy of a certain core level orbital after emitting one electron from it i
 The following keywords must be added to a usual single point calculation to initiate this:
 
 * **`ICORELEVEL = 2`** Activates the final state mode
-* **`CLNT = [number]`** The number of the species which shall be exited (with respect to the element header line in the [POSCAR file](https://github.com/Trebonius91/VASP4CLINT/wiki/Description-of-Input-Files#2-poscar)). 
+* {**`CLNT = [number]`** The number of the species which shall be exited (with respect to the element header line in the [POSCAR file](https://github.com/Trebonius91/VASP4CLINT/wiki/Description-of-Input-Files#2-poscar)). 
 Since only one atom shall be considered, a new species must be defined. This species will usually be located at the end of the elements list. 
 To do this, `POSCAR` and `POTCAR` must be changed. 
 In POSCAR, change the header, for example like this:
