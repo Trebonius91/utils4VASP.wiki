@@ -32,12 +32,12 @@ Since only one atom shall be considered, a new species must be defined. This spe
 To do this, `POSCAR` and `POTCAR` must be changed. 
 In POSCAR, change the header, for example like this:
 
-    Ni  Ga  H  C
-    1   179  4  2 
+     Ni  Ga  H  C
+     1   179  4  2 
 
 to
 
-    Ni  Ga  H   C   C 
+      Ni  Ga  H   C   C 
     1   179  4  1   1
 
 such that two carbon species are now present. Per convention, the last species (the last C atom) will now be the one for which the final state core level shall be calculated. Since we now have five instead of four elements in the system, add the "new" one to the `POTCAR`, in this case:
