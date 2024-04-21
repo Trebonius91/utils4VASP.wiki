@@ -17,6 +17,7 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 * [Density of States](https://github.com/Trebonius91/VASP4CLINT/wiki/Density-of-States)
 * [Band Structure](https://github.com/Trebonius91/VASP4CLINT/wiki/Band-Structure)
 * [Bader Charges](https://github.com/Trebonius91/VASP4CLINT/wiki/Bader-Charges)
+* [Core Level (Shifts)](https://github.com/Trebonius91/VASP4CLINT/wiki/Core-Level-(Shifts))
 
 
 In the **second part**, all **scripts and programs included into the repository are described**. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
