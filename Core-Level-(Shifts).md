@@ -7,7 +7,7 @@ For final state core levels, it is important that the unit cell is large enough 
 
 # Initial State
 
-The energies of the core level electrons are calculated in the actual system before any excitation takes place (therefore: initial state).
+{The energies of the core level electrons are calculated in the actual system before any excitation takes place (therefore: initial state).
 To perform such a calculation, only add:
 
 * **` ICORELEVEL = 1`** 
@@ -44,3 +44,4 @@ such that two carbon species are now present. Per convention, the last species (
 
     cat /location/potcar/PAW_PBE.52/C/POTCAR >> POTCAR
 
+test}
