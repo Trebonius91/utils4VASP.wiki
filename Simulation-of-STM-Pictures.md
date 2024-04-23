@@ -3,6 +3,7 @@ To generate a STM image of a surface, two calculations need to be done, both usi
 **A:** Single point calculation of the structure of interest. Both a `CHGCAR` and a `WAVECAR` file need to be obtained. For this, activate the printout of both files:
 * **`LCHARG = .TRUE.`** Activate printout of `CHGCAR`.
 * **`LWAVE = .TRUE.`** Activate printout of `WAVECAR`.
+
 **B:** Calculate the partial charge density which serves as template for simulating the STM picture. Copy the calculated `CHGCAR` and `WAVECAR` files to the folder and add the following keywords to the `INCAR` file:
 * **`LPARD = .TRUE:`** Evaluate partial charge density.
 * **`ISTART = 1`** Read in the existent `WAVECAR` file.
