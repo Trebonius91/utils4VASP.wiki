@@ -22,6 +22,8 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 * [Charge Density Difference Plots](https://github.com/Trebonius91/VASP4CLINT/wiki/Charge-Density-Difference-Plots)
 * [Two-Dimensional Charge Densities](https://github.com/Trebonius91/VASP4CLINT/wiki/Two%E2%80%90Dimensional-Charge-Densities/_edit)
 * [Nudged Elastic Band](https://github.com/Trebonius91/VASP4CLINT/wiki/Nudged-Elastic-Band)
+* [TS Optimization](https://github.com/Trebonius91/VASP4CLINT/wiki/TS-Optimization)
+* [Steered Molecular Dynamics](https://github.com/Trebonius91/VASP4CLINT/wiki/Steered-Molecular-Dynamics)
 
 In the **second part**, all **scripts and programs included into the repository are described**. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
 
