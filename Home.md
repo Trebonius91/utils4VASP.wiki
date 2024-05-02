@@ -29,4 +29,5 @@ In the **second part**, all **scripts and programs included into the repository 
 
 * [build_adsorbate.py](https://github.com/Trebonius91/VASP4CLINT/wiki/build_adsorbates.py) (place and align adsorbates on substrate structures)
 
+* [eval_stm](https://github.com/Trebonius91/VASP4CLINT/wiki/eval_stm) (generation of STM pictures (constant height and constant current) from `PARCHG` files)
 * [mlff_select](https://github.com/Trebonius91/VASP4CLINT/wiki/mlff_select) (fast selection of ML-FF local reference configurations from one or several `ML_AB` files)
