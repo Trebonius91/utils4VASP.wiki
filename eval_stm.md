@@ -15,12 +15,12 @@ A number of command line arguments are available for the program:
 
 The program first reads in the PARCHG file, with a value of the partial charge density at each grid point.
 
-In the _constant height_ mode, the x-y plane (or more general: a-b plane) at a given z-value is divided into the number of grid-points defined by `grid_x` and `grid_y`. Then, all grid points stored in `PARCHG` are included and weighted in a Shepard interpolation kind of interpolation. The range of indices $R_i, i=x,y,z$ included into this sum are determined from the smearing Gaussian, being of the form $\exp(-a x^2)$, by a cutoff calculate divided by the number axis length and the number of `PARCHG` points along this axis:
+In the _constant height_ mode, the x-y plane (or more general: a-b plane) at a given z-value is divided into the number of grid-points defined by `grid_x` and `grid_y`. Then, all grid points stored in `PARCHG` are included and weighted in a Shepard interpolation kind of interpolation. The range of indices $R_i, i=x,y,z$ included into this sum are determined from the smearing Gaussian, being of the form $\exp(-a x^2)$, by a cutoff calculate divided by the number axis length $L_i$ and the number of `PARCHG` points along this axis $P_i$:
 
- $$R_i = \frac{\sqrt{\frac{\ln(100)}{a}}}{L_i \cdot N_i}$$. 
+ $$N_i = \frac{\sqrt{\frac{\ln(100)}{a}}}{L_i \cdot P_i}$$. 
 
-Then, the current local charge density (equal to the STM intensity in line of the Tersoff-Haman methodology) is calculated by the sum: 
+Then, the current local charge density (equal to the STM intensity in line of the Tersoff-Haman methodology) is calculated by first determining the nearst `PARCHG` grid point $\mathbf{P_N}$ and numerically integrating over the volume determined by $N_i$ and the Gaussian weighting function:
 
-$$  $$
+$$ \sum\limits_{P_{N,x}-N_x}^{P_{N,x}+N_x} $$
 
 $$\left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)$$
