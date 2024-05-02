@@ -13,3 +13,8 @@ A number of command line arguments are available for the program:
 * **`-grid_y=[number]`** Similar to `grid_x`, along the y-axis (or b-axis) of the unit cell.
 * **`-gauss_width=[value]`** For smearing of the STM picture, to imitate an experimental STM image with limited resolution available. The given value is the width of the smearing Gaussian at half maximum (FWHM), in Angstroms. Larger values will smear the STM image out, but also increase the computation effort since more `PARCHG` data points need to be included in each STM grid point. _Default: 0.3_ 
 
+The program first reads in the PARCHG file, with a value of the partial charge density at each grid point.
+
+In the _constant height_ mode, the x-y plane (or more general: a-b plane) at a given z-value is divided into the number of grid-points defined by `grid_x` and `grid_y`. Then, all grid points stored in `PARCHG` are included and weighted in a Shepard interpolation kind of interpolation. The range of indices included into this sum are determined from the smearing Gaussian, being of the form `exp(-a*x^2)`, by the cutoff value calculated by `sqrt(ln(100)/a))`. Then, the current local charge density (equal to the STM intensity in line of the Tersoff-Haman methodology) is calculated by the sum: 
+
+$$\left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)$$
