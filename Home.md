@@ -31,3 +31,4 @@ In the **second part**, all **scripts and programs included into the repository 
 
 * [eval_stm](https://github.com/Trebonius91/VASP4CLINT/wiki/eval_stm) (generation of STM pictures (constant height and constant current) from `PARCHG` files)
 * [mlff_select](https://github.com/Trebonius91/VASP4CLINT/wiki/mlff_select) (fast selection of ML-FF local reference configurations from one or several `ML_AB` files)
+* [split_freq](https://github.com/Trebonius91/VASP4CLINT/wiki/split_freq) (prepare and evaluate VASP frequency calculations, split the calculation in parts for large systems)
