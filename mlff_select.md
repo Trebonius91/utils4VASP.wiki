@@ -9,6 +9,7 @@ The objective of the program is to select a diverse as possible subset of atoms 
 3. Each neighborhood-diversity bin is analyzed by hierarchial cluster analysis of radial and angular distribution functions. The overlap integral matrix of both functions is obtained by calculating the integrals for all pairs of atoms within the bin. Depending on the total number of basis functions allocated to this bin, one atom of each cluster in the respective hierarchy layer of the clustering (where the total number of clusters is equal to the number of available basis functions) is chosen for the final basis set.
 4. Additionally, a predefined fraction of atoms is chosen from gradient norm outliers and from rare neighborhoods. 
 
+
 The program offers a number of keywords, which need to be given as command line arguments, e.g.:
 
     mlff_select -keyword1 -keyword2 -keyword3
@@ -33,3 +34,5 @@ The following keywords (either required or optional) are available:
 * **`-s_grid=[number]`** (_optional_) The number of grid points for the numerical representation of radial and angular distribution functions within the final hierarchial clustering algorithm for neighborhood subclasses. A larger value will lead to a better representation of the functions, but also lead to much more computational effort (calculation of numerical overlap integrals). The default value should be OK for most purposes. _Default: 200_
 * **`-rdf_exp=[value]`** (_optional_) The width of the Gaussians for the smoothed representation of the environments in the radial distribution function calculation. The default values should be OK for most purposes. _Default: 20.0_
 * **`-adf_exp=[value]`** (_optional_) The width of the Gaussians for the smoothed representation of the environments in the angular distribution function calculation. The default values should be OK for most purposes. _Default: 0.5_
+
+After running the `mlff_select` program, a refit calculation need to be done to generate a new `ML_FF` file from the `ML_AB` file. It is important in that case to add the keyword `ML_EPS_LOW = 1E-20` (or a similar very low value), since else a significant part of the chosen basis functions might be removed again from the force field, which of course kind of destroys the whole process! Look into the [ML-FF section](https://github.com/Trebonius91/VASP4CLINT/wiki/Machine%E2%80%90Learning-Force-Fields) for more details.
