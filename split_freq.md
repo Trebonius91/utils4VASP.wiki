@@ -18,7 +18,7 @@ _Note that a queue management script like a slurm_script is not copied into the 
 
 # Evaluation
 
-After you have run a VASP frequency calculation (either a usual one for a subdivided one as described in the previous section), you can use this program to evaluate its results.
+After you have ran a VASP frequency calculation (either a usual one for a subdivided one as described in the previous section), you can use this program to evaluate its results.
 
 **For a usual calculation with one part**, simply go into the calculation folder and execute the command:
 
