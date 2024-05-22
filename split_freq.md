@@ -1,6 +1,6 @@
-This program handles VASP frequency calculations. They can be **evaluated**, giving `molden` files for the visualization of spectra and normal modes with intensities, and they can be **preprared**, by splitting a calculation into parts.
+This program handles VASP frequency calculations. They can be **evaluated**, giving `molden` files for the visualization of spectra and normal modes with intensities, and they can be **prepared**, by splitting a calculation into parts.
 
-VASP frequency calculations _cannot be restarted_! Therefore, large systems can lead to problems with the walltime of a cluster. This program can split the frequency calculations for those systems into an arbitrary number of parts, where in each parts, only a subset of all activated atoms are shifted numerically. The evaluate option than can recombine the results from the parts to a full output and gives the spectrum (with intensities) and the normal modes of the full system.
+VASP frequency calculations _cannot be restarted_! Therefore, large systems can lead to problems with the wall time limit of a cluster. This program can split the frequency calculations for those systems into an arbitrary number of parts, where in each parts, only a subset of all activated atoms are shifted numerically. The evaluate option than can recombine the results from the parts to a full output and gives the spectrum (with intensities) and the normal modes of the full system.
 
 # Preparation
 
