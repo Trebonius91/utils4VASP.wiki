@@ -91,6 +91,10 @@ The optional keywords are set automatically be the `ML_MODE` keyword.
 
 This calculation usually only takes some minutes to some hours in the worst case and produces a `ML_FFN` file which can be used for production runs.
 
+If this mode is used to generate a `ML_FF` file from a `ML_AB` file obtained my the [`mlff_select` program](https://github.com/Trebonius91/VASP4CLINT/wiki/mlff_select), it is important to essentially deactivate the removal of basis functions, which is done by default! This can be done by adding the following keyword:
+
+* **`ML_EPS_LOW = 1E-20`** Sets the throughput for basis functions to remain so low that almost none of them should be removed during the refit process.
+
 # Apply a ML-FF
 
 After on-the-fly learning, optional reselection and fitting to a fast ML-FF, production runs without any DFT calculations can be done.
