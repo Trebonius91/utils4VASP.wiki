@@ -33,6 +33,6 @@ Obtain the electron numbers in the `POTCAR` by:
 
 If, e.g., the `CHARGE` value of an atom is 3.5 and its `ZVAL` is 3.0, its partial charge is -3.5 since 0.5 more electrons are located in the spacial area allocated to this atom than in the isolated atom case.
 
-In practice, we recommend to use our [sum_bader program](add link!) for the evaluation of arbitrary Bader charge calculations.
+**In practice, we recommend to use our [eval program](https://github.com/Trebonius91/VASP4CLINT/wiki/eval_bader) for the evaluation of arbitrary Bader charge calculations.**
 No tedious manual electron count comparisons are then needed anymore.
 
