@@ -26,3 +26,5 @@ The following steps need to be done to optimize a NEB reaction path:
 **E:** Start the calculation in the main folder simiar to a usual VASP calculation. Note that the total number of used processors must be divisable through the number of images! During the calculation, the progress can be checked with the [eval_neb.py](add link) script from the main folder where the calculation has been started.
 
 **F:** After finishing, look for the structure with the highest energy and check if it is really a transition state. Copy the `CONTCAR` file in the respective folder into a new one a do a [frequency calculation](https://github.com/Trebonius91/VASP4CLINT/wiki/Normal-Modes-and-IR-Spectrum). Only one (large) imaginary mode should appear, which points along the reaction path.
+
+After the calculation has been finished, use the [eval_neb.py](add link) script again to evaluate the final results. Since also the energies of the first and last minima are needed to get the full path, **copy the OUTCARs** from the geometry optimizations to the folders `00` and `N+1`! 
