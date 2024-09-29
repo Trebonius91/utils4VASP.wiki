@@ -11,6 +11,7 @@ In the current folder, all input files for a VASP final state calculation need t
 * `POTCAR`
 * `KPOINTS`
 * `INCAR`: In this file, all commands for a CLS calculation need to be noted ([see section](https://github.com/Trebonius91/VASP4CLINT/wiki/Core-Level-(Shifts))). The orbital that shall be investigated in each atom of the chosen element needs to be noted there, for example:
+
     ICORELEVEL = 2
     CLNT = 4
     CLN = 4
