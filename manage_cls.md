@@ -22,3 +22,10 @@ The Fermi energy `E(Fermi)` can be found by searching in the `OUTCAR` file:
 
     grep "Fermi energy" OUTCAR
 
+Core-Level-(Shifts))). The orbital that shall be investigated in each atom of the chosen element needs to be noted there, for example:
+
+    ICORELEVEL = 2
+    CLNT = 4
+    CLN = 4
+    CLL = 3
+    CLZ = 0.5
