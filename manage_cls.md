@@ -17,3 +17,8 @@ In the current folder, all input files for a VASP final state calculation need t
     CLN = 4
     CLL = 3
     CLZ = 0.5
+
+The Fermi energy `E(Fermi)` can be found by searching in the `OUTCAR` file:
+
+    grep "Fermi energy" OUTCAR
+
