@@ -55,7 +55,9 @@ Further, the ranges of energies for each type (FS, IS and FS-IS) are printed, fo
     - show_fs-is.pdb : Final state effect values (range:    0.07722  to    0.33225)
 
 Open one of the files with VMD and go to _Graphics_ -> _Representations_ -> _Coloring Method_ -> _Occupancy_.
-Now, the atoms will be colored according to for example their FS values. If you have more than one element in your system,
+Now, the atoms will be colored according to for example their FS values. 
+
+If you have more than one element in your system,
 all atoms belonging to a different element were assigned values of zero. Therefore, the range is large, here from
 0 to 70.19829, leading to all atoms of the chosen elements being colored blue. To change this, generate a new representation only 
 for the chosen element (for example: `name Pt` in the representation specifier) and correct the range of energies by going to _Trajectory_ in the _Representations_ window and change there the values in the _Color Scale Data Range_ to those printed out by the script (for example 69.45026  to   70.19829 for the FS pdb file).
