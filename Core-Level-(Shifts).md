@@ -5,6 +5,8 @@ Instead, separate calculations need to be done, of which two kinds are available
 Most settings can be similar to those of [DOS calculations](https://github.com/Trebonius91/VASP4CLINT/wiki/Density-of-States). 
 For final state core levels, it is important that the unit cell is large enough since the whole electronic structure is affected by the removal of the respective electron. At least 50-100 atoms should be included into the cell. If the current cell is too small, consider multiplying it with the [modify_poscar.py script](add link)!
 
+if you want to calculate core level energies of several atoms in a system (initial and/or final state), you can use the program [manage_cls](https://github.com/Trebonius91/VASP4CLINT/wiki/manage_cls) to automatize the whole process.
+
 # Initial State
 
 The energies of the core level electrons are calculated in the actual system before any excitation takes place (therefore: initial state).
