@@ -32,5 +32,6 @@ In the **second part**, all **scripts and programs included into the repository 
 
 * [eval_bader](https://github.com/Trebonius91/VASP4CLINT/wiki/eval_bader) (evaluation of Bader charge calculations, automatically calculate actual partial charges)
 * [eval_stm](https://github.com/Trebonius91/VASP4CLINT/wiki/eval_stm) (generation of STM pictures (constant height and constant current) from `PARCHG` files)
+* [manage_cls](https://github.com/Trebonius91/VASP4CLINT/wiki/manage_cls) (preparation and evaluation of core level shift calculations for many atoms at once)
 * [mlff_select](https://github.com/Trebonius91/VASP4CLINT/wiki/mlff_select) (fast selection of ML-FF local reference configurations from one or several `ML_AB` files)
 * [split_freq](https://github.com/Trebonius91/VASP4CLINT/wiki/split_freq) (prepare and evaluate VASP frequency calculations, split the calculation in parts for large systems)
