@@ -17,7 +17,7 @@ After finishing the calculation, open `VESTA` ([visit homepage](https://jp-miner
 Then, go to _Edit -> Edit Data -> Volumetric Data_. There, import the `CHGCAR` files of both separate systems and click on _subtract from current data_.
 
 If you want to modify the color of the isosurfaces, go to
-_Objects -> Properties -> Isosurfaces... -> color_
+_Objects -> Properties -> Isosurfaces... -> color_.
 There, the typical blue/red orbital picture appearance (red: lower density than isolated systems, blue: higher density than isolated systems) can be obtained by setting the color to 0/0/255.
 Further, the isosurface-level could be changed (lower value: larger volume captured by the isosurfaces) and the opacity of the isosurfaces can be changed to make the atoms below it more visible.
 
