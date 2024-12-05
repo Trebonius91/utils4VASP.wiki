@@ -32,6 +32,7 @@ In the **second part**, all **scripts and programs included into the repository 
 * [manage_mlff_md.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py) (check and correct MD of surface slabs with potentially unstable ML-FFs)
 
 * [analyze_slab](https://github.com/Trebonius91/utils4VASP/wiki/analyze_slab) (analysis of MD simulations of surface slabs: element densities, diffusion coefficients etc.)
+* [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell) (cut an arbitrary shaped surface unit cell from a given surface slab)
 * [eval_bader](https://github.com/Trebonius91/utils4VASP/wiki/eval_bader) (evaluation of Bader charge calculations, automatically calculate actual partial charges)
 * [eval_stm](https://github.com/Trebonius91/utils4VASP/wiki/eval_stm) (generation of STM pictures (constant height and constant current) from `PARCHG` files)
 * [manage_cls](https://github.com/Trebonius91/utils4VASP/wiki/manage_cls) (preparation and evaluation of core level shift calculations for many atoms at once)
