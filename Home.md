@@ -30,6 +30,7 @@ In the **second part**, all **scripts and programs included into the repository 
 
 * [build_adsorbate.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py) (place and align adsorbates on substrate structures)
 * [manage_mlff_md.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py) (check and correct MD of surface slabs with potentially unstable ML-FFs)
+* [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) (modify a POSCAR file, shift, multiply, insert, conversion etc.)
 
 * [analyze_slab](https://github.com/Trebonius91/utils4VASP/wiki/analyze_slab) (analysis of MD simulations of surface slabs: element densities, diffusion coefficients etc.)
 * [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell) (cut an arbitrary shaped surface unit cell from a given surface slab)
