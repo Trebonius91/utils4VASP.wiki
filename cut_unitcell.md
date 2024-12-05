@@ -8,6 +8,6 @@ When the relevant atoms of the `POSCAR` have been chosen, for example with the V
 
     cut_unitcell -span_atoms=ind1,ind2,ind3 
 
-Where `ind1` to `ind3` are the indices of the three chosen atoms spanning the unit cell. The counting needs to start from 1.
+Where `ind1` to `ind3` are the indices of the three chosen atoms spanning the unit cell (for example `cut_unitcell=134,273,197`). The counting needs to start from 1.
 
 After executing, the structure is written to file `POSCAR_cut` (also in cartesian coordinates).
