@@ -1,4 +1,4 @@
-This program generates an arbitrary shaped/inclined surface unit cell from a given larger surface unit cell (for example a 111 or 100 surface facet).
+This program generates an arbitrary shaped/inclined surface unit cell from a given larger surface slab (for example a 111 or 100 surface facet).
 
 The idea is that you first choose three atoms from the surface (ideally from its upper layer) that shall span the surface as edges and define its shape. All atoms within this spanned shape become part of the new surface unit cell.
 
