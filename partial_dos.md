@@ -1,4 +1,4 @@
-Fast and easy evaluation of VASP density of states (DOS) calculations can be done with this program. How a DOS calculation can be done, can be see in the respective [https://github.com/Trebonius91/utils4VASP/wiki/Density-of-States](wiki page).
+Fast and easy evaluation of VASP density of states (DOS) calculations can be done with this program. How a DOS calculation can be done, can be see in the respective (wiki page)[https://github.com/Trebonius91/utils4VASP/wiki/Density-of-States]. Note that the atom/orbital resolution must be turned on with the `LORBIT=11` keyword!
 
 The `POSCAR` and `DOSCAR` files of the DOS calculation are needed for the evaluation.
 
