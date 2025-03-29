@@ -38,8 +38,16 @@ This mode is currently mainly used for MACE foundation model fine-tuning calcula
 The idea is to first sample a MD trajectory with MACE and ASE, generate VASP input files for single-point calculations of each MD frame and use the VASP results to generate the training set file for the MACE fine-tuning.
 
 Therefore, two steps need to be done:
-1.  Read in the `XDATCAR` file and generate the VASP input for each frame. For this, execute the command:
+**Part 1** Read in the `XDATCAR` file and generate the VASP input for each frame. For this, execute the command:
  
-     vasp2trainset -md_traj=setup 
+    vasp2trainset -md_traj=setup 
 
+The command generates a number of folders `frame1` to `frameN`, where N is the number of MD frames in `XDATCAR`. In each folder, one `POSCAR` file is present. Further, a file `copy_input.sh` has been generated. It copies files `KPOINTS`, `POTCAR` and `POSCAR` from the main folder into each frame folder and can be modified, e.g., to also copy a `slurm_script` and start the calculations. The VASP input files need to be prepared separately, according to simple [single point energy calculations](https://github.com/Trebonius91/utils4VASP/wiki/Singe-Point-Energy).
+
+**Part 2** Collect the training set data. After all VASP single point calculations in the frame folders are finished, run the `vasp2trainset` program again in the main folder:
+
+     vasp2trainset -md_traj=eval -name=[specifier] -aenet/-mace
+
+The specifier gives a name to the resulting training set file. Either ANN or MACE can be chosen, the details of the resulting files are given in the first section about NEBs.
+ 
 
