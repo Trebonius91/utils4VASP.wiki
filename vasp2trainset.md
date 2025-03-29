@@ -38,6 +38,7 @@ This mode is currently mainly used for MACE foundation model fine-tuning calcula
 The idea is to first sample a MD trajectory with MACE and ASE, generate VASP input files for single-point calculations of each MD frame and use the VASP results to generate the training set file for the MACE fine-tuning.
 
 Therefore, two steps need to be done:
+
 **Part 1** Read in the `XDATCAR` file and generate the VASP input for each frame. For this, execute the command:
  
     vasp2trainset -md_traj=setup 
