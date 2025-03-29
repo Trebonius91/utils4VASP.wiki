@@ -31,3 +31,15 @@ In the folder where the `ML_AB` file is placed, execute the command:
 Where the last keyword again speficies if training set data for an ANN optimization or a MACE fine-tuning shall be generated. 
 The resulting files are the same as for NEB, and are explained above.
 
+# MD trajectories
+
+MD trajectories in the `XDATCAR` format can be given, and the energy and forces of each frame can be calculated as training set data.
+This mode is currently mainly used for MACE foundation model fine-tuning calculations.
+The idea is to first sample a MD trajectory with MACE and ASE, generate VASP input files for single-point calculations of each MD frame and use the VASP results to generate the training set file for the MACE fine-tuning.
+
+Therefore, two steps need to be done:
+1.  Read in the `XDATCAR` file and generate the VASP input for each frame. For this, execute the command:
+ 
+    vasp2trainset -md_traj=setup 
+
+
