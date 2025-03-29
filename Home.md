@@ -42,3 +42,4 @@ In the **second part**, all **scripts and programs included into the repository 
 * [mlff_select](https://github.com/Trebonius91/utils4VASP/wiki/mlff_select) (fast selection of ML-FF local reference configurations from one or several `ML_AB` files)
 * [partial_dos](https://github.com/Trebonius91/utils4VASP/wiki/partial_dos) (Evaluation of density of states calculations, plot DOS of certain atoms or orbitals)
 * [split_freq](https://github.com/Trebonius91/utils4VASP/wiki/split_freq) (prepare and evaluate VASP frequency calculations, split the calculation in parts for large systems)
+* [vasp2trainset](https://github.com/Trebonius91/utils4VASP/wiki/vasp2trainset) (Generate machine-learned potential training set files from different VASP calculation types)
