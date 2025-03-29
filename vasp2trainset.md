@@ -17,6 +17,7 @@ where the last command depends if you want to produce ANN reference (using the a
 The `-name` command assigns a specifier name to the current NEB, for example `-name=NEB_min1_to_min2`, being important for aenet.
 
 After execution, the training set data is generated.
+
 **For ANN**, a folder `xsf_files` is written, which the data of each NEB frame in one separate file in the folder. Further, a file `xsf_list.dat` is written, listing all files in the `xsf_files` folder. The `xsf_list.dat` file needs to be appended to the `train.in` file for aenet, the files in the `xsf_files` folder need to be copied to the respective folder, where the training shall take place. Due to the `-name` tag, data of several NEB (or ML-FF) runs can be copied together in one large `xsf_files` folder for the overall optimization.
 
 **For MACE**, a single xyz file `specifier.xyz` (with specifier being the name chosen by the `-name` keyword) is written. It is directly usable as training set for a MACE fine-tuning calculation (without stress tensor!). Several NEB or ML-FF data can be combined by appending the respective xyz files to the global training set file. Further, it is advised to give the atomic energies of all involved elements at the beginning of the global file!
