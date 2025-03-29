@@ -40,6 +40,6 @@ The idea is to first sample a MD trajectory with MACE and ASE, generate VASP inp
 Therefore, two steps need to be done:
 1.  Read in the `XDATCAR` file and generate the VASP input for each frame. For this, execute the command:
  
-    vasp2trainset -md_traj=setup 
+     vasp2trainset -md_traj=setup 
 
 
