@@ -31,6 +31,7 @@ In the **second part**, all **scripts and programs included into the repository 
 * [build_adsorbate.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py) (place and align adsorbates on substrate structures)
 * [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py) (build POSCAR files for metal alloys: bulk, surface or droplet)
 * [manage_mlff_md.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py) (check and correct MD of surface slabs with potentially unstable ML-FFs)
+* [manage_neb.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py) (prepare, restart, check and evaluate nudged elastic band (NEB) calculations)
 * [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) (modify a POSCAR file, shift, multiply, insert, conversion etc.)
 
 * [analyze_slab](https://github.com/Trebonius91/utils4VASP/wiki/analyze_slab) (analysis of MD simulations of surface slabs: element densities, diffusion coefficients etc.)
