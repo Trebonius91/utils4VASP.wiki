@@ -9,7 +9,7 @@ The following steps need to be done to optimize a NEB reaction path:
 
 **B:** Copy the `CONTCAR` file of reactant and product to a new folder and decide, how many frames the reaction path between the endpoints shall have. The more frames, the better the convergence of the NEB will become, but the calculation effort will raise linearly with this number. A good compromise might be 8 or 16 structures. For 8 structures, rename the `CONTCAR` of the reactant to `POSCAR00` and that of the product to `POSCAR09`.
 
-**C:** Execute the script `neb_make.pl` from the VTST scripts folder ([download here](https://theory.cm.utexas.edu/vtsttools/download.html)). Then, depending on the names of the `POSCAR` files, a number of folders (for the example above: `00`, `01`, `02`, `03`, `04`, `05´, `06`, `07`, `08`, `09`) are generated, in which `POSCAR` files of the linearly interpolated initial structures of the path segments (images) are located. Alternatively, the `-setup` command of our [manage_neb.py script](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py/_edit) can be used.
+**C:** Execute the script `neb_make.pl` from the VTST scripts folder ([download here](https://theory.cm.utexas.edu/vtsttools/download.html)). Then, depending on the names of the `POSCAR` files, a number of folders (for the example above: `00`, `01`, `02`, `03`, `04`, `05´, `06`, `07`, `08`, `09`) are generated, in which `POSCAR` files of the linearly interpolated initial structures of the path segments (images) are located. Alternatively, the `-setup` command of our [manage_neb.py script](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py) can be used.
 
 **D:** In the main folder containing the newly generated folders, place the usual VASP input files (but no `POSCAR`!). The `INCAR` must contain the following additional keywords:
 
@@ -23,7 +23,7 @@ The following steps need to be done to optimize a NEB reaction path:
 * **`POTIM = 0`** Sets the VASP geometry optimization step to zero such that all the work is done by the VTST addon.
 * **`TIMESTEP = 0.1`** Dynamical time step (?), might not be needed at all.
 
-**E:** Start the calculation in the main folder simiar to a usual VASP calculation. Note that the total number of used processors must be divisable through the number of images! During the calculation, the progress can be checked with our [manage_neb.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py/_edit) script from the main folder where the calculation has been started.
+**E:** Start the calculation in the main folder simiar to a usual VASP calculation. Note that the total number of used processors must be divisable through the number of images! During the calculation, the progress can be checked with our [manage_neb.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py) script from the main folder where the calculation has been started.
 
 **F:** After finishing, look for the structure with the highest energy and check if it is really a transition state. Copy the `CONTCAR` file in the respective folder into a new one a do a [frequency calculation](https://github.com/Trebonius91/VASP4CLINT/wiki/Normal-Modes-and-IR-Spectrum). Only one (large) imaginary mode should appear, which points along the reaction path.
 
