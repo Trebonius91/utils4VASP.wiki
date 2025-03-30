@@ -3,7 +3,7 @@
 
 In the **first part**, a short **overview of different calculation types** that we are doing with VASP is given. 
 It includes some tips which we found to be useful over the last years.
-The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is of course still the main reference, but this overview could be really helpful if you just want to setup quick a new calculation of a certain kind and want to know what exactly needs to be done for this.
+The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is of course still the main reference, but this overview could be really helpful if you just want to setup quick a new calculation of a certain kind and want to know what exactly needs to be done for this, including fixes for frequent problems or bugs.
 
 * [Description of Input Files](https://github.com/Trebonius91/utils4VASP/wiki/Description-of-Input-Files)
 * [Geometry Optimizations](https://github.com/Trebonius91/utils4VASP/wiki/Geometry-Optimization)
