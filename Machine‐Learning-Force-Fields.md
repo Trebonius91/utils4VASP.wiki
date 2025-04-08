@@ -107,6 +107,7 @@ Further, the main ML-FF flags need to be activated in the `INCAR` file:
 
 * **`ML_LMLFF = .TRUE.`** Activates machine learning
 * **`ML_LFAST = .TRUE.`** Activates fast ML-FFs
+* **`ML_MODE = Run`** Activates the evaluation of energy and gradients (simply apply the ML-FF)
 * **`ML_IALGO_LINREG = 4`** Always needed for fast ML-FFs, else, an error is thrown!
 
 All other settings (number of basis functions and configurations, cutoffs) depend on the current force field. They can be checked by looking at the header line of the ML-FF file (which, apart from the first line, is a binary file).
