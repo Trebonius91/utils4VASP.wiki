@@ -55,7 +55,7 @@ In the header section of this file, a long list of _basis functions_ is noted. T
 
 It is possible to reselect this list from the given structures within a `ML_AB` file. For this take the input files of a ML-FF on-the-fly learning calculation and rename the obtained `ML_ABN` file to `ML_AB`. Then, change the `ML_MODE` keyword in the `INCAR` file:
 
-* **`ML_MODE = Select`** Activates the selection mode
+* **`ML_MODE = select`** Activates the selection mode
 * **`NSW = 1`** Only one energy evaluation (optional)
 * **`ML_CDOUB = 4`** Error threshold multiplier (optional)
 
@@ -83,7 +83,7 @@ Although on-the-fly learning and reselection calculations generate `ML_FF` files
 
 The new **fast mode** avoids this problem. To generate a fast ML-FF, copy all input files from an on-the-fly learning or selection calculation and add the following keywords to the `INCAR` file:
 
-* **`ML_MODE = Refit`** Activates the refitting to a fast ML-FF
+* **`ML_MODE = refit`** Activates the refitting to a fast ML-FF
 * **`ML_LFAST = .True.`** A fast ML-FF will be generated (optional)
 * **`NSW = 1`** Only one energy evaluation (optional)
 
@@ -107,7 +107,7 @@ Further, the main ML-FF flags need to be activated in the `INCAR` file:
 
 * **`ML_LMLFF = .TRUE.`** Activates machine learning
 * **`ML_LFAST = .TRUE.`** Activates fast ML-FFs
-* **`ML_MODE = Run`** Activates the evaluation of energy and gradients (simply apply the ML-FF)
+* **`ML_MODE = run`** Activates the evaluation of energy and gradients (simply apply the ML-FF)
 * **`ML_IALGO_LINREG = 4`** Always needed for fast ML-FFs, else, an error is thrown!
 
 All other settings (number of basis functions and configurations, cutoffs) depend on the current force field. They can be checked by looking at the header line of the ML-FF file (which, apart from the first line, is a binary file).
