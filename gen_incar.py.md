@@ -2,4 +2,4 @@ This script generates a template for an `INCAR` file of any of the calculation t
 Each keyword is explained by a brief command, further, different options are commented in/out if they are useful as well.
 The following options are available (simply add the command line argument when invoking the script):
 
-* **`-single_point`** A simple energy+gradient calculation for a given structure (see [here]()https://github.com/Trebonius91/utils4VASP/wiki/Singe-Point-Energy for details)
+* **`-single_point`** A simple energy+gradient calculation for a given structure (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Singe-Point-Energy for details))
