@@ -28,13 +28,13 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 
 In the **second part**, all **scripts and programs included into the repository are described**. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
 
-* [gen_incar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py) (generate a template for an INCAR file for all calculation types presented here)
-* [analyze_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py) (generate KPOINTS and POTCAR files for a POSCAR file and analyze it)
+* [gen_incar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py) (generate a template for an `INCAR` file for all calculation types presented here)
+* [analyze_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py) (generate `KPOINTS` and `POTCAR` files for a `POSCAR file and analyze it)
 * [build_adsorbate.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py) (place and align adsorbates on substrate structures)
-* [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py) (build POSCAR files for metal alloys: bulk, surface or droplet)
+* [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py) (build `POSCAR files for metal alloys: bulk, surface or droplet)
 * [manage_mlff_md.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py) (check and correct MD of surface slabs with potentially unstable ML-FFs)
 * [manage_neb.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py) (prepare, restart, check and evaluate nudged elastic band (NEB) calculations)
-* [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) (modify a POSCAR file, shift, multiply, insert, conversion etc.)
+* [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) (modify a `POSCAR file, shift, multiply, insert, conversion etc.)
 
 * [analyze_slab](https://github.com/Trebonius91/utils4VASP/wiki/analyze_slab) (analysis of MD simulations of surface slabs: element densities, diffusion coefficients etc.)
 * [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell) (cut an arbitrary shaped surface unit cell from a given surface slab)
