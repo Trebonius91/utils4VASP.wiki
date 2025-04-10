@@ -1,8 +1,8 @@
-Here, a short introduction is given to the general contents and layouts of the four main input files that are needed for every VASP calculation (depending on the type of the calculation, other files might be needed as well, see below). These are `INCAR` (containing keywords), `POSCAR` (containing the atomic coordinates and unit cell geometry of the system), `POTCAR´ (containing the PAW potentials for the description of atomic cores) and `KPOINTS` (containing the setup for the integration of recriprocal space). The given files are for an example single point of calculation of a liquid metal surface system with an ethylene molecule adsorbed at the surface, their general structure can however be translated to most other systems.
+Here, a short introduction is given to the general contents and layouts of the four main input files that are needed for every VASP calculation (depending on the type of the calculation, other files might be needed as well, see below). These are `INCAR` (containing keywords), `POSCAR` (containing the atomic coordinates and unit cell geometry of the system), `POTCAR´ (containing the PAW potentials for the description of atomic cores) and `KPOINTS` (containing the setup for the integration of recriprocal space). The given files are for an example single point of calculation of a liquid metal surface system with an ethylene molecule adsorbed at the surface, their general structure can however be translated to most other systems. Many of the setups can be eased by the scripts of utils4VASP. 
 
 # 1. INCAR
 
-The keywords for the calculation must be given as upper case identifiers, followed by a space, an equal sign, a space and the value of the variable: `WORD = VALUE`. It is advisable to add most of the following keywords to each calculation (although there exist default values for most of them, if they are not listed in the `INCAR` file) and think about their values for the current system.
+The keywords for the calculation must be given as upper case identifiers, followed by a space, an equal sign, a space and the value of the variable: `WORD = VALUE`. It is advisable to add most of the following keywords to each calculation (although there exist default values for most of them, if they are not listed in the `INCAR` file) and think about their values for the current system. **The [gen_incar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py) script can be used to generate `INCAR` files for all types of calculations presented in this wiki.**
 
 * **`SYSTEM =  [name]`** Identifying name for the calculation
 * **`PREC = Normal`** Sufficient for molecular dynamics trajectories and most geometry optimizations. For energy or property calculations (DOS, band structure, STM, ...), `PREC = Accurate` should be used.
@@ -58,7 +58,7 @@ The **Direct** keyword indicates that _direct coordinates_ are used, i.e., the c
 
 Finally, the coordinates of all atoms follow, where the elements are allocated based on lines 6 and 7. They are either given in Angstroms (Cartesian) or in values between 0 and 1 (Direct). In both cases, the atoms can also move outside the initial unit cell (e.g., during a molecular dynamics trajectory), and reach direct values of 10 or 20 (image flags). In this case, the `modify_poscar.py` script can be used to wrap the atoms back into the initial unit cell.
 
-For the **setup of POSCAR files**, several of the scripts and programs in this repo can be used. 
+For the **setup or modification of POSCAR files**, several of the scripts and programs presented here can be used: [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py), [build_adsorbates.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py), [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) and [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell).
 
 # 3. POTCAR
 
