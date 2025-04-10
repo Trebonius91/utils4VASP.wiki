@@ -58,7 +58,7 @@ The **Direct** keyword indicates that _direct coordinates_ are used, i.e., the c
 
 Finally, the coordinates of all atoms follow, where the elements are allocated based on lines 6 and 7. They are either given in Angstroms (Cartesian) or in values between 0 and 1 (Direct). In both cases, the atoms can also move outside the initial unit cell (e.g., during a molecular dynamics trajectory), and reach direct values of 10 or 20 (image flags). In this case, the `modify_poscar.py` script can be used to wrap the atoms back into the initial unit cell.
 
-For the **setup or modification of POSCAR files**, several of the scripts and programs presented here can be used: [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py), [build_adsorbates.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py), [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) and [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell).
+For the **setup or modification of POSCAR files, several of the scripts and programs presented here can be used:** [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py), [build_adsorbates.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py), [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) and [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell).
 
 # 3. POTCAR
 
@@ -73,6 +73,7 @@ The default method of setting up a `POTCAR` is to concatenate the `POTCAR` files
     cat ~/Software/potcar/PAW_PBE.52/C/POTCAR >> POTCAR
 
 The `cat` command is better than a direct copying (also in the case of just one element), since problems with write-protection etc. of the files can appear. 
+**You can use the [analyze_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/analyze_poscar.py) script to automatically generate a `POTCAR` file for a given `POSCAR` file.**
 
 For each element, several different `POTCAR` files can exist! A full list of the `POTCAR` files can be found in the [VASP wiki](https://www.vasp.at/wiki/index.php/Available_PAW_potentials). For gallium, according to the VASP wiki, there exist three different POTCARs: Ga, Ga_d, Ga_h. The first one (Ga) only contains the outer p electrons, where Ga_d also contains the d-electrons of the shell below. This leads to a larger number of explicit elections (and of bands to calculate) and to a larger cutoff (283 eV instead of 135 eV), since regions nearer to the core with larger fluctuations of the wave function need to be described by the plane waves.
 In our calculations, we mostly use the variant with the smallest number of electrons.
@@ -84,7 +85,7 @@ A once generated `POTCAR` file can be mostly treated black-box. There are two ex
 
 # KPOINTS
 
-The file with information about the reciprocal space integration in periodic lattices. First, one should consider, in which direction the electronic structure of the system is actually periodic. For single molecules in an empty cell, only the Γ point must be sampled. The, the `KPOINTS` has the following appearance:
+The file with information about the reciprocal space integration in periodic lattices. First, one should consider, in which direction the electronic structure of the system is actually periodic. For single molecules in an empty cell, only the Γ point must be sampled. Then, the `KPOINTS` has the following appearance:
 
     K-Points
     0
@@ -102,3 +103,4 @@ If an adsorbate molecule on a metal surface shall be treated (where the surface 
 
 For most applications, the k-point grid should be centered at the Γ point (keyword `Gamma` in the third line). The number of k-points in each coordinate should be thoroughly benchmarked if a completely new system is treated (e.g., by comparing energies or band structures of calculations with increasing k-point numbers).
 In general, the number of k-points per axis is inversely proportional to the length of this axis. If, e.g., the a axis is 20 Å long and the b-axis is only 7 Å long and we are handling with a surface-slab, a good choice might be 2x6x1 k-points.
+**The [analyze_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/analyze_poscar.py) script can be used to generate a `KPOINTS` file for a given `POSCAR`.**
