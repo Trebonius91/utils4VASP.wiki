@@ -37,7 +37,7 @@ The scripts are programs included into utils4VASP are described in the following
 * [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py): Build regular alloy structures of various shapes
 * [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py): Modify POSCAR: multiply, transform, shift, insert etc.
 * [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell): Generate surface slab unit cells of arbitrary shape
-* [build_adsorb.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py): Place adsorbates on surface, set translation, rotation
+* [build_adsorb.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorb.py): Place adsorbates on surface, set translation, rotation
 * [split_freq](https://github.com/Trebonius91/utils4VASP/wiki/split_freq): Divide frequency calculations for large molecules
 
 ### Evaluation
