@@ -1,7 +1,8 @@
 ## Welcome to the utils4VASP wiki!
 
+## Overview of VASP Calculation Types
 
-In the **first part**, a short **overview of different calculation types** that we are doing with VASP is given. 
+A short overview and tutorial of important VASP calculation types, for which utils4VASP is helpful, is given in the following pages.
 It includes some tips which we found to be useful over the last years.
 The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is of course still the main reference, but this overview could be really helpful if you just want to setup quick a new calculation of a certain kind and want to know what exactly needs to be done for this, including fixes for frequent problems or bugs.
 
@@ -26,9 +27,10 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 * [TS Optimization](https://github.com/Trebonius91/utils4VASP/wiki/TS-Optimization)
 * [Steered Molecular Dynamics](https://github.com/Trebonius91/utils4VASP/wiki/Steered-Molecular-Dynamics)
 
-In the **second part**, all **scripts and programs included into the repository are described**. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
+## Included Scripts and Programs
+The scripts are programs included into utils4VASP are described in the following. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
 
-# Setup 
+### Setup 
 
 * [gen_incar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py): Generate INCAR file templates for several job types
 * [analyze_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/analyze_poscar.py): Analyze POSCAR, generate KPOINTS and POTCAR
@@ -38,7 +40,7 @@ In the **second part**, all **scripts and programs included into the repository 
 * [build_adsorb.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py): Place adsorbates on surface, set translation, rotation
 * [split_freq](https://github.com/Trebonius91/utils4VASP/wiki/split_freq): Divide frequency calculations for large molecules
 
-# Evaluation
+### Evaluation
 
 * [modify_xdatcar](https://github.com/Trebonius91/utils4VASP/wiki/modify_xdatcar):  Modify trajectory files: multiply, shift, pick etc.
 * [analyze_bulk](https://github.com/Trebonius91/utils4VASP/wiki/analyze_slab): Analyze bulk MD trajectories for RDFs, diffusion etc.
@@ -50,7 +52,7 @@ In the **second part**, all **scripts and programs included into the repository 
 * [partial_dos](https://github.com/Trebonius91/utils4VASP/wiki/partial_dos): Plot atom and orbital resolved density of states
 * [manage_neb.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py): Setup, monitor and restart NEB calculations
 
-# ML-FF
+### ML-FF
 
 * [mlff_select](https://github.com/Trebonius91/utils4VASP/wiki/mlff_select): Heuristic selection of local reference configurations
 * [manage_mlff_md.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py): Visualize results of VASP ML-FF on the fly learnings
