@@ -1,6 +1,6 @@
 ## Welcome to the utils4VASP wiki!
 
-## Overview of VASP Calculation Types
+## A: Overview of VASP Calculation Types
 
 A short overview and tutorial of important VASP calculation types, for which utils4VASP is helpful, is given in the following pages.
 It includes some tips which we found to be useful over the last years.
@@ -27,7 +27,7 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 * [TS Optimization](https://github.com/Trebonius91/utils4VASP/wiki/TS-Optimization)
 * [Steered Molecular Dynamics](https://github.com/Trebonius91/utils4VASP/wiki/Steered-Molecular-Dynamics)
 
-## Included Scripts and Programs
+## B: Included Scripts and Programs
 The scripts are programs included into utils4VASP are described in the following. The method as well as the handling for each of them is outlined and short examples are given were appropriately.
 
 ### Setup 
