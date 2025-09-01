@@ -2,6 +2,12 @@ This programs is able to analyze/evaluate and prepare/manage several different k
 Since each of these options offers several possible keywords to modify the analysis, this program as a two-layer structure. 
 First, only the calculation type is chosen. Secondly, the exact options for that calculation type are chosen.
 
+The options are (with links to the sections below):
+
+* **`-bader`** Evaluates a [Bader charge calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#bader-partial-charges).
+* **`-pdos`** Evaluates a [partial density of states calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#partial-densities-of-states)
+
+
 ## Bader partial charges 
 
 This option evaulates Bader charge calculations and directly gives the partial charge per atom in e and files `charges.pdb` (to visualize the charges in vmd or similar programs) and `POSCAR_charge` better comparison of structure and partial charges.
