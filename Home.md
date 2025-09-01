@@ -33,23 +33,18 @@ The scripts are programs included into utils4VASP are described in the following
 ### Setup 
 
 * [gen_incar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py): Generate INCAR file templates for several job types
+* [gen_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_poscar.py): Build POSCAR files of bulk and surface slab structures 
 * [analyze_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/analyze_poscar.py): Analyze POSCAR, generate KPOINTS and POTCAR
-* [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py): Build regular alloy structures of various shapes
 * [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py): Modify POSCAR: multiply, transform, shift, insert etc.
-* [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell): Generate surface slab unit cells of arbitrary shape
 * [build_adsorb.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorb.py): Place adsorbates on surface, set translation, rotation
 * [split_freq](https://github.com/Trebonius91/utils4VASP/wiki/split_freq): Divide frequency calculations for large molecules
 
 ### Evaluation
 
 * [modify_xdatcar](https://github.com/Trebonius91/utils4VASP/wiki/modify_xdatcar):  Modify trajectory files: multiply, shift, pick etc.
-* [analyze_bulk](https://github.com/Trebonius91/utils4VASP/wiki/analyze_slab): Analyze bulk MD trajectories for RDFs, diffusion etc.
-* [analyze_slab](https://github.com/Trebonius91/utils4VASP/wiki/analyze_slab): Analyze slab MD trajectories for RDFs, density etc.
+* [analyze_md](https://github.com/Trebonius91/utils4VASP/wiki/analyze_md): Analyze MD trajectories for RDFs, diffusion, density etc.
+* [analyze_dft](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft): Analyze DFT calculations (Bader charges, STM, CLS, pDOS)
 * [check_geoopt.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py): Monitor geometry optimizations with selective dynamics
-* [manage_cls](https://github.com/Trebonius91/utils4VASP/wiki/manage_cls): Prepare, evaluate core level energy calculations
-* [eval_bader](https://github.com/Trebonius91/utils4VASP/wiki/eval_bader): Evaluate and visualize Bader charge calculations
-* [eval_stm](https://github.com/Trebonius91/utils4VASP/wiki/eval_stm): Generate STM images with different settings
-* [partial_dos](https://github.com/Trebonius91/utils4VASP/wiki/partial_dos): Plot atom and orbital resolved density of states
 * [manage_neb.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py): Setup, monitor and restart NEB calculations
 
 ### ML-FF
