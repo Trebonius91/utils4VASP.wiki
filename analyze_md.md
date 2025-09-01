@@ -22,7 +22,7 @@ If all is analyzed in one part, the results are written to the folder `analysis`
 Besides these main commands, a couple of additional commands can be used to fine-tune the evaluation:
 
 * **`-frame_first=[number]`** Determines the first frame of the `XDATCAR` file to be considered for the analysis. If for example `-frame_first=100` is chosen, the first 99 frames are skipped. Default value is 1.
-* **`-frame_lasdt=[number]`** Determines the last frame of the `XDATCAR` file to be considered for the analysis. Default value is the total number of frames in `XDATCAR`.
+* **`-frame_last=[number]`** Determines the last frame of the `XDATCAR` file to be considered for the analysis. Default value is the total number of frames in `XDATCAR`.
 * **`-write_traj`** If in addition to the analysis, all trajectory frames shall be written to the file `trajectory.xyz`, which might be helpful for visualization together with analysis.
 * **`-rdf_bins=[number]`** Number of bins along the atom-atom distance, for which RDF values are calculated. Default is 201.
 * **`-rdf_cutoff=[value]`** The maximum distance (in Angstroms) for which the RDF is calculated. It always starts from 0 Angstroms, up to the given value. Default is 8 Angstroms.
