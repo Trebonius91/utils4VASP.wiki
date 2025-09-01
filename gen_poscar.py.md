@@ -24,20 +24,20 @@ Further, a number of optional keywords with default values can be given to fine-
 
 In the following, some example cases for typical setups are given:
 
-**Case 1: bulk**: If we want to generate a bulk cell, for example with Sn and Ni, we could give a command like this:
+**Case 1: bulk**: If we want to generate a simple cubic bulk cell, for example as starting point for melting an arbitrary alloy, you can do the following:
 
-    build_alloy.py -elnum=2 -unit_num=8 -el_symbols=Sn,Ni -natoms=450,62 -z_vac=0.0 
+    gen_poscar.py -lattice=sc -facet=100 -el_symbols=Ga,In,Sn -el_freq=4,3,1 -lat_const=2.5 -unit_x=8 -unit_y=8 -unit_z=8 -z_vac=0.0
 
-An alloy containing 512 atoms on a regular 8x8x8 grid is built. Note that only the x and y grid dimensions are predefined by the `-unit_num` argument. The dimension of the z grid needs to be defined indirectly by the total number of atoms. Here, 450+62=512, with 8x8=64 per layer, such that 8 layers are filled in the z-direction, leading to the symmetric cubic simulation cell.
+An alloy containing 512 atoms (256 Ga, 192 In, 64 Sn) on a regular 8x8x8 grid is built. No vacuum is introduced by setting `-z_vac` to zero.
 
-**Case 2: surface slab**: A surface slab containing Ga, Cu and Ag is generated with the following command:
+**Case 2: surface slab**: A hcp 0001 surface slab of Ru and a small amount of Ag (2 at%) can be built with the following command:
 
-    build_alloy.py -elnum=3 -unit_num=5 -el_symbols=Ga,Cu,Ag -natoms=200,30,20 -z_vac=25
+    gen_poscar.py -lattice=hcp -facet=0001 -el_symbols=Ru,Ag -el_freq=49,1 -lat_const=3.2 -unit_x=5 -unit_y=5 -unit_z=6 -z_vac=12.0
 
-The alloy contains 250 atoms in total, with 25 atoms per layer in z-direction (10 layers in total). A vacuum of 25 Angstrom is introduced in z-direction.
+The surface slab is built, with 147 Ru and 3 Ag atoms, arbitrarily distributed.
 
-**Case 3: isolated droplet**: To generate an isolated alloy droplet containing Sn, Ag and Pt, use the following command:
+**Case 3: isolated cluster**: To generate an isolated fcc metal cluster containing Sn, Ag and Pt, use the following command:
 
-    build_alloy.py -elnum=3 -unit_num=10 -el_symbols=Sn,Ah,Pt -natoms=700,150,150 -z_vac=25 -x_vac=25 -y_vac=25
+    gen_poscar.py -lattice=fcc -facet=100 -el_symbols=Sn,Ag,Pt -el_freq=2,2,1 -lat_const=2.8 -unit_x=6 -unit_y=8 -unit_z=7 -x_vac=15.0 -y_vac=15.0 -z_vac=15.0 -x_shift=7.5 -y_shift=7.5 -z_shift=7.5
 
-A droplet (initially a cube) containing 1000 atoms in total is built, with 25 Angstroms of vacuum around it. Add the keywords `-z_shift` etc. to move the droplet in the middle of the simulation cell.
+A parallelepiped with different axis lengths located in the center of the unit cell is built, containing the three chosen elements distributed by chance and surrounded by 15 Angstroms of vacuum. The surfaces are the low miller index ones (100, 010, 001), with 100 pointing upwards along the z-axis.
