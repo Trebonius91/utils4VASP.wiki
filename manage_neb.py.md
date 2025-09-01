@@ -1,7 +1,7 @@
 This scripts manages nudged elastic band (NEB) calculations with VASP. It can setup them from given initial and final structures, restart them if the wall time limit has reached, or evaluate them, i.e., check if convergence is reached or how far the calculation is away from convergence.
 For a general overview of NEB calculations, check the [NEB wiki page](https://github.com/Trebonius91/utils4VASP/wiki/Nudged-Elastic-Band).
 
-# Setup
+## Setup
 
 For the setup of a NEB calculation, the `POSCAR` files of initial and final structure need to be located in one folder. Both need to be optimized geometries, the names of the files are arbitrary. 
 Now recall the script:
@@ -12,13 +12,13 @@ Here, `POSCAR_id1` and `POSCAR_id2` are arbitrary names of the `POSCAR` files of
 After execution, a list of folders with names `00` to `N+1` is generated, where N is the given number of frames, in the case of 32 frames, the first folder would be called `00`, the last one would be called `33`. In the first and last folders, the fixed initial and final structures are placed, only in the 32 folders between, the actual calculations take place.
 As noted in the [NEB wiki page](https://github.com/Trebonius91/utils4VASP/wiki/Nudged-Elastic-Band), the other VASP input files need to be placed in the main folder before starting the calculation.
 
-# Restart
+## Restart
 
 If the wall time of your calculation cluster has expired before the NEB calculation has converged, this command simply copies all `CONTCAR` files of the NEB frames to `POSCAR` files. Then, you can start the calculation as usual and the NEB optimization will proceed from the last stage. For this, type the command while staying in the main folder:
 
     manage_neb.py -restart
 
-# Evaluation
+## Evaluation
 
 At any point before, during or after the NEB calculation, its current status can be checked with this mode. Type the command while staying in the main folder:
 
