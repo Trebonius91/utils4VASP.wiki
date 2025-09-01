@@ -2,12 +2,15 @@ This script builds a `POSCAR` file of a bulk or surface slab system, based on th
 
 An arbitrary number of elements can be added to the slab and their distribution on the lattice positions is done by chance, such that random alloys can be built.
 
-To start the script, simply call it in the command line, together with at least the following four keywords, which are obligatory:
+To start the script, simply call it in the command line, together with the following keywords:
 * **`-lattice=[option]`** The chosen crystal lattice for the system. Currently available are: `fcc` (face-centered cubic), `hcp` (hexagonal close package) and `sc` (simple cubic).
-* **`-facet=[option]`** Which crystal facet shall be oriented in z-direction. If vacuum is introduced in z-direction, the slab corresponds to a surface of the respective facet. Currently available are: **for fcc**: `111`, `100`, `110`: **for hcp**: `0001`, `10-10`; **for sc**: `100`, `110`.
-* **`-unit_num=[number]`** Size of the grid in x and y directions. If, for example, 5 is chosen, the grid will be of size 5x5, with enough space for 25 atoms per layer. If more atoms are included, the next layer (incremented in z direction) is started be filled.
-* **`-el_symbols=[list]`** Which elements shall be included in the alloy. Example: `el_symbols=Ga,In,Pt` includes Ga, In and Pt atoms in the alloy.
-* **`-natoms=[list]`** Number of atoms of the respective elements given with the `-el_symbols` keyword. Example: `-natoms=100,23,57`, defines 100 atoms of the first element, 23 of the second and 57 of the third.
+* **`-facet=[option]`** Which crystal facet shall be oriented in z-direction. If vacuum is introduced in z-direction, the slab corresponds to a surface of the respective facet. Currently available are: **for fcc**: `111`, `100`, `110`: **for hcp**: `0001`, `10-10`; **for sc**: `100`, `110`. If the keyword is not given, the first facet in the list for the respective lattice will be chosen, e.g., `0001` for `hcp`.
+* **`-el_symbols=[list]`** The list of element symbols for the contained elements. This list determines in which order the elements will be given in the POSCAR file. Example: `-el_symbols=Ga,Ag,In`. An arbitrary number of elements can be given. There will however an error be thrown if any element has zero atoms (see below).
+* **`-el_freq=[list]`** The relative frequency of the elements in the system. Arbitrary numbers can be given, they are normalized internally. For example: `-el_freq=0.5,0.25,0.25`: 50% of the atoms will be element 1, and 25% each are element 2 and 3. The same result is reached with the command `-el_freq=10,5,5`. The number of values given must be identical to the number of elements in `-el_symbols´. Further, any element must be represented by at least one atom, else, an error is thrown. The placement of the elements is done by chance on the atom positions in the chosen lattice.
+* **`-lat_const=[value]`** The lattice constant of the chosen lattice, in Angstroms. Default value is 3.0.
+* **`-unit_x=[number]`** The number of lattice unit cells along the x axis (or, more general, the a axis). All given lattice facet unit cells contain only one atom, such that the total number of atoms in the system is equal to the product of the units in all three directions.
+* **`-unit_y=[number]`** The number of lattice unit cells along the y axis (or, more general, the b axis).
+* **`-unit_z=[number]`** The number of lattice unit cells along the z axis (or, more general, the c axis).
 
 Further, a number of optional keywords with default values can be given to fine-tune the generation of the system:
 
@@ -17,7 +20,7 @@ Further, a number of optional keywords with default values can be given to fine-
 * **`-z_shift=[value]`** Shift of the whole unit cell along the z axis. Default: 0 Angstrom. Give a value here if you want to have a slab in the center of the unit cell, with vacuum to both sides.
 * **`-x_shift=[value]`** Shift of the whole unit cell along the x axis. Default: 0 Angstrom. Give a value here and in the other shifts to generate an isolated particle.
 * **`-y_shift=[value]`** Shift of the whole unit cell along the y axis. Default: 0 Angstrom. Give a value here and in the other shifts to generate an isolated particle.
-* **`-unit_len=[value]`** The distance between two atoms (or grid points) in the cubic grid. Default: 2.54 Angstrom. The default fits well to alloys with Gallium as main element. If much larger or smaller atoms are chosen, the value might need to be changed accordingly.
+
 
 In the following, some example cases for typical setups are given:
 
