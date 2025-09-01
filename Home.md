@@ -50,10 +50,9 @@ The scripts are programs included into utils4VASP are described in the following
 ### ML-FF
 
 * [mlff_select](https://github.com/Trebonius91/utils4VASP/wiki/mlff_select): Heuristic selection of local reference configurations
-* [manage_mlff_md.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py): Visualize results of VASP ML-FF on the fly learnings
 * [vasp2trainset](https://github.com/Trebonius91/utils4VASP/wiki/vasp2trainset): Generate ML-FF training sets from VASP calculations
 * [mlp_quality](https://github.com/Trebonius91/utils4VASP/wiki/mlp_quality): Determine quality of MLPs for VASP validation set
-
+* [manage_mlff_md.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py): Manages unstable VASP ML-FF MD simulations
 
 
 
