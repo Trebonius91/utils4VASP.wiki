@@ -44,7 +44,7 @@ The scripts are programs included into utils4VASP are described in the following
 * [modify_xdatcar](https://github.com/Trebonius91/utils4VASP/wiki/modify_xdatcar):  Modify trajectory files: multiply, shift, pick etc.
 * [analyze_md](https://github.com/Trebonius91/utils4VASP/wiki/analyze_md): Analyze MD trajectories for RDFs, diffusion, density etc.
 * [analyze_dft](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft): Analyze DFT calculations (Bader charges, STM, CLS, pDOS)
-* [check_geoopt.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_mlff_md.py): Monitor geometry optimizations with selective dynamics
+* [check_geoopt.py](https://github.com/Trebonius91/utils4VASP/wiki/check_geoopt.py): Monitor geometry optimizations with selective dynamics
 * [manage_neb.py](https://github.com/Trebonius91/utils4VASP/wiki/manage_neb.py): Setup, monitor and restart NEB calculations
 
 ### ML-FF
