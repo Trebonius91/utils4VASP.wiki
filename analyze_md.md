@@ -1,10 +1,18 @@
-This program evaluates MD trajectories of surface slabs, either liquid systems or mixed liquid/solid systems. 
+This program evaluates MD trajectories of surface slabs and bulk systems
 
-Both VASP format XDATCAR files (the usual case) and xyz files originating from a periodic calculation (usually LAMMPS) can be processed.
+The analysis is always done on an `XDATCAR` file.
 
 To start the program, simply type the name and a list of possible commands appears. 
+Since this program is quite big in scope, the commands are grouped into main commands activating a certain preprocessing or analysis option and additional commands that are used to fine-tune the chosen evaluations.
 
-* **`-lammps`** A xyz file named `dump.xyz` will be read in instead of the default `XDATCAR`. The program still assumes a periodic system. The dimensions of the unit cell (so far only orthogonal) need to be read in from the separate file `box_dims.dat`, where the axis lengths in Angstrom must be written in a single line (x,y and z)
+The main commands are the following:
+
+* **`-part_number=[number]`** If the trajectory shall be evaluated as a whole or if all analysis tasks shall be done on N separate parts on a trajectory, which can be useful to study the time-dependent behavior of some properties, to see if the system has evolved in a certain way or switched its phase during the simulation time. This keyword is optional, if its not given, the trajectory will be evaluated as one part. 
+If all is analyzed in one part, the results are written to the folder `analysis`, else, they are written in folders `analysis_part1` to `analysis_partN`. The handling of all following keywords is independent of the choice of parts.
+
+
+
+
 * **`-write_traj`** In addition to the analysis, all trajectory frames are written to the file `trajectory.xyz`. Only useful if a `XDATCAR` file is read in and you want to visualize the dynamics.
 * **`-track_atoms=[list of numbers]`** The time-dependent x-,y- and z-coordinates of the chosen atoms during the dynamics (indices in the trajectory file, beginning from 1) are written in plot files, one file for each atom. The files are called track_atom[number].dat. Example: `-track_atoms=2,28,107` would produce three files, `track_atom2.dat`, `track_atom28.dat` and `track_atom107.dat`. Each line contains the step number (or time, if the `timestep` keyword is given, see below) and the x-, y- and z-coordinates of the respective atom. 
 * **`-timestep=[value]`** The MD time step in femtosecond between two frames of the trajectory. This can be identical to the time step of the MD simulation or it is a multiple of it, if only every N'th frame was written during the dynamics (`ML_OUTBLOCK` command in VASP).
