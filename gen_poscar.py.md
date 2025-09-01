@@ -4,7 +4,7 @@ An arbitrary number of elements can be added to the slab and their distribution 
 
 To start the script, simply call it in the command line, together with at least the following four keywords, which are obligatory:
 * **`-lattice=[option]`** The chosen crystal lattice for the system. Currently available are: `fcc` (face-centered cubic), `hcp` (hexagonal close package) and `sc` (simple cubic).
-* **`-facet=[option]`** Which crystal facet shall be oriented in z-direction. If vacuum is introduced in z-direction, the slab corresponds to a surface of the respective facet. Currently available are: _for fcc_: `111`, `100`, `110`: _for hcp_: `0001`, `10-10`; _for sc_: `100`, `110`.
+* **`-facet=[option]`** Which crystal facet shall be oriented in z-direction. If vacuum is introduced in z-direction, the slab corresponds to a surface of the respective facet. Currently available are: **for fcc**: `111`, `100`, `110`: **for hcp**: `0001`, `10-10`; **for sc**: `100`, `110`.
 * **`-unit_num=[number]`** Size of the grid in x and y directions. If, for example, 5 is chosen, the grid will be of size 5x5, with enough space for 25 atoms per layer. If more atoms are included, the next layer (incremented in z direction) is started be filled.
 * **`-el_symbols=[list]`** Which elements shall be included in the alloy. Example: `el_symbols=Ga,In,Pt` includes Ga, In and Pt atoms in the alloy.
 * **`-natoms=[list]`** Number of atoms of the respective elements given with the `-el_symbols` keyword. Example: `-natoms=100,23,57`, defines 100 atoms of the first element, 23 of the second and 57 of the third.
