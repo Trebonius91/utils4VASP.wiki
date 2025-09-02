@@ -58,7 +58,7 @@ The **Direct** keyword indicates that _direct coordinates_ are used, i.e., the c
 
 Finally, the coordinates of all atoms follow, where the elements are allocated based on lines 6 and 7. They are either given in Angstroms (Cartesian) or in values between 0 and 1 (Direct). In both cases, the atoms can also move outside the initial unit cell (e.g., during a molecular dynamics trajectory), and reach direct values of 10 or 20 (image flags). In this case, the `modify_poscar.py` script can be used to wrap the atoms back into the initial unit cell.
 
-For the **setup or modification of POSCAR files, several of the scripts and programs presented here can be used:** [build_alloy.py](https://github.com/Trebonius91/utils4VASP/wiki/build_alloy.py), [build_adsorbates.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorbates.py), [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) and [cut_unitcell](https://github.com/Trebonius91/utils4VASP/wiki/cut_unitcell).
+For the **setup or modification of POSCAR files, several of the scripts and programs presented here can be used:** [gen_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/gen_poscar.py), [build_adsorb.py](https://github.com/Trebonius91/utils4VASP/wiki/build_adsorb.py), and [modify_poscar.py](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py).
 
 # 3. POTCAR
 
