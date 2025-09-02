@@ -14,5 +14,5 @@ Optionally, the exact energy interval for which the DOS shall be calculated, can
 
 After doing the calculation, the relevant information is stored into the **`DOSCAR` file**. 
 
-In order to get an actual plot of the DOS for the total system or certain atoms/orbitals, the (now deprecated) `p4v` program can be used, or, even better, our new (**partial_dos** program)[https://github.com/Trebonius91/utils4VASP/wiki/partial_dos].
-Its handling is quite easy and is explained in detail in the [respective wiki entry](add link).
+In order to get an actual plot of the DOS for the total system or certain atoms/orbitals, the (now deprecated) `p4v` program can be used, or, even better, our (analyze_dft program (section pdos))[https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft].
+Its handling is quite easy and is explained in detail in the respective wiki entry.
