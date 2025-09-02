@@ -2,7 +2,7 @@ This script analyzes a structure given in a POSCAR file and can generate suitabl
 In the following, the possible options are explained:
 
 
-* **`-gen_kpoints`** Generates a KPOINTS file for the system, based on the unit cell shape of the `POSCAR`. Further, surface slabs or isolated systems are recognized automatically, the number of k-points in the respective directions are set to 1 if the vacuum is larger than 7 Angstrom.
+* **`-gen_kpoints`** Generates a `KPOINTS` file for the system, based on the unit cell shape of the `POSCAR`. Further, surface slabs or isolated systems are recognized automatically, the number of k-points in the respective directions are set to 1 if the vacuum is larger than 7 Angstrom.
 * **`-k_density=[value]`** The density of sampling in recriprocal space. The larger the given value, the lower the number of k-points will be (higher distance between sampled points). The default value is 0.04. A value of 0.02 thus will double the number of k-points per dimension for a given `POSCAR´ file.
 * **`-gen_potcar`** A `POTCAR` file for the given `POSCAR` file will be generated. It is assume that the `potcar` folder that contains the `POTCAR` files from VASP for all elements is directly placed in the home folder. 
 * **`-potcar_path=[path]`** Change the default location of the VASP `potcar` folder for all elements to the given path. If you do not want to give this keyword every time, you can also directly change the path in the script (line 48 in `analyze_poscar.py`).
