@@ -1,7 +1,8 @@
-For geometry optimizations, all settings from the [Description of Input Files](https://github.com/Trebonius91/VASP4CLINT/wiki/Description-of-Input-Files) page can be used. Besides them, some others must be added.
+For geometry optimizations, all settings from the [Description of Input Files](https://github.com/Trebonius91/utils4VASP/wiki/Description-of-Input-Files) page can be used. Besides them, some others must be added.
 
 Unfortunately, a geometry optimization with VASP can be challenging, especially if large systems periodic with many smooth degrees of freedom (e.g., long alkyl chains adsorbed on a meta surface) are treated. Therefore, a separate **Tricks** section has been added after the **Settings** session.
 
+The progress of a geometry optimization can be monitored effectively with the [check_geoopt.py script](https://github.com/Trebonius91/utils4VASP/wiki/check_geoopt.py)
 
 # Settings
 
