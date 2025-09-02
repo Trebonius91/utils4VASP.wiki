@@ -18,6 +18,11 @@ Build on the settings in the general input section, the following additions and 
 * **`LANGEVIN_GAMMA_L = [value]`** Frictition coefficient for lattice degrees of freedom, 5.0 should be OK.
 * **`PMASS = 1000`** Fictitious ass of the lattice degree of freedom (1000 should be a reasonable value)
 
+Further, it can be desirable to change the smearing of your system (`ISMEAR`) to the **Fermi Smearing**, since this explicitly considered the temperature applied to the system also for the electrons. The occupation numbers at the Fermi edge are then modeled with a Fermi-Dirac distribution at the MD temperature (Phyiscally correct), instead of a somewhat arbitrary Gaussian function. 
+For Fermi smearing, the **smearing width** `SIGMA` needs to be set to resemble the temperature, which can be done with the formula:
+
+     SIGMA = 8.61733333E-5 * T(K)
+
 For NpT dynamics it is usually desirable to keep the shape of the simulation cell. This can be achieved by setting `ISIF = 8` or with the following `ICONST` file:
 
     LA 1 2 0
