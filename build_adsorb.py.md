@@ -1,7 +1,7 @@
 This script enables the placement of arbitrary adsorbate molecules or atoms on arbitrary structures (surfaces seen as standard case).
 In order to execute it, **at least two files** need to be present in the current folder:
 
-* **`POSCAR_surf`** The geometry of the surface (or more general: the substrate) on which the adsorbates shall be placed. _Cartesian coordinates_ must be given! Use the (modify_poscar.py script)[add link] if the current file has direct coordinates.
+* **`POSCAR_surf`** The geometry of the surface (or more general: the substrate) on which the adsorbates shall be placed. _Cartesian coordinates_ must be given! Use the [modify_poscar.py script](https://github.com/Trebonius91/utils4VASP/wiki/modify_poscar.py) if the current file has direct coordinates.
 * **`adsorb_list.dat`** A command file, containing information about the species and the positions (center of masses relative to the surface and the Euler angles defining their orientations).
 
 Besides being in cartesian coordinates, the surface slab in `POSCAR_surf` is assumed to be orthogonal to the z (or c) axis and be located in the lower half of the unit cell!
