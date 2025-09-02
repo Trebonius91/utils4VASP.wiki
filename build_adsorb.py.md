@@ -27,7 +27,7 @@ The script is able to place three kinds of structures on adsorbates (_all specif
 
 * **A: adsorbate molecules** Larger molecules, whose structures were preoptimized with VASP and are stored directly into the script or are read from user-given `POSCAR_ads` files. The list of prestored molecules is always written from the script when it is executed, and the list will be continuously updated by us. 
 * **B: Atoms** Atoms of all elements up to Rn (omitting Lanthanides) can be placed, by writing their element symbols in lower case. All Euler angles can be set to zero in this case!
-* **C: Diatomic molecules** Molecules with two atoms, homolytic and heterolytic ones. The bond distances were taken from the (respective NIST database)[https://cccbdb.nist.gov/diatomicexpbondx.asp]. The most common (and also some more exotic) diatomics were included into the list stored into the script. The element symbols of the bonding partners need to be written in lower case, the bond indicated by a - sign: e.g., `h-h` or `c-o`. The ordering of the elements is arbitrary.
+* **C: Diatomic molecules** Molecules with two atoms, homolytic and heterolytic ones. The bond distances were taken from the [respective NIST database](https://cccbdb.nist.gov/diatomicexpbondx.asp). The most common (and also some more exotic) diatomics were included into the list stored into the script. The element symbols of the bonding partners need to be written in lower case, the bond indicated by a - sign: e.g., `h-h` or `c-o`. The ordering of the elements is arbitrary.
 
 After executing, the combined structure is written to `POSCAR`.
 
