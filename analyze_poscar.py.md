@@ -1,4 +1,4 @@
-This script analyzes a structure given in a POSCAR file and can generate suitable `POTCAR´ and 'KPOINTS` files for it.
+This script analyzes a structure given in a POSCAR file and can generate suitable `POTCAR´ and `KPOINTS` files for it.
 In the following, the possible options are explained:
 
 
