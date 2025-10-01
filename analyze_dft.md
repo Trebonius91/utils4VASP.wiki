@@ -47,6 +47,22 @@ Further, a number of **output files** is generated:
 * **`charges.pdb`** contains a `pdb` file of the current structure as well as the partial charges written in the column after the three coordinate columns. This file can be used to visualize the charges, e.g., with `vmd`. Open the pdb file and go to _Graphics_ -> _Representations_ -> _Coloring Method_ -> _Occupancy_. Then, the atoms should be colored such that negatively charged atoms are red and positively are blue (almost neutral ones are white). The range of the colors can be adapted as well: Go to _Trajectory_ in the _Representations_ window and change there the values in the _Color Scale Data Range_.
 * **`POSCAR_charge`** contains the `POSCAR` file of the system, with the charges as fourth column after the coordinates.
 
+## DDEC6 partial charges 
+
+Analogously to Bader charges, the result of a DDEC6 partial charge calculation with the `Chargemol` program ([see wiki entry](https://github.com/Trebonius91/utils4VASP/wiki/DDEC6-Charges)) can be evaluated.
+
+For this, only the `Chargemol` output file `DDEC6_tempered_net_atomic_charges.xyz` needs to be present.
+Then, simply invoke the analyze_dft program:
+
+    analyze_dft -ddec6
+
+The average charges of all element are written to the command line; further the different output files for visualization are written:
+
+* **`ddec6_charges.dat`** contains the charges of all atoms in a simple data file, with one line per charge; the atom index in the first column and the respective charge in the second column.
+* **`charges.pdb`** contains a `pdb` file of the current structure as well as the partial charges written in the column after the three coordinate columns. This file can be used to visualize the charges, e.g., with `vmd`. Open the pdb file and go to _Graphics_ -> _Representations_ -> _Coloring Method_ -> _Occupancy_. Then, the atoms should be colored such that negatively charged atoms are red and positively are blue (almost neutral ones are white). The range of the colors can be adapted as well: Go to _Trajectory_ in the _Representations_ window and change there the values in the _Color Scale Data Range_.
+* **`POSCAR_charge`** contains the `POSCAR` file of the system, with the charges as fourth column after the coordinates.
+
+
 ## Partial densities of states
 
 Fast and easy evaluation of VASP density of states (DOS) calculations can be done with this option. How a DOS calculation can be done, can be see in the respective (wiki page)[https://github.com/Trebonius91/utils4VASP/wiki/Density-of-States]. Note that the atom/orbital resolution must be turned on before with the `LORBIT=11` keyword!
