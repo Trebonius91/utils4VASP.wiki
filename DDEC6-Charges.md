@@ -1,4 +1,4 @@
-Another possibility to calculate atomic partial charges with VASP is the **density derived electrostatic and chemical (DDEC) method** by Manz et al. ([paper 1](https://pubs.rsc.org/en/content/articlelanding/2016/ra/c6ra04656h), [paper 2](https://pubs.rsc.org/en/content/articlelanding/2016/ra/c6ra05507a). 
+Another possibility to calculate atomic partial charges with VASP is the **density derived electrostatic and chemical (DDEC) method** by Manz et al. ([paper 1](https://pubs.rsc.org/en/content/articlelanding/2016/ra/c6ra04656h), [paper 2](https://pubs.rsc.org/en/content/articlelanding/2016/ra/c6ra05507a)). 
 
 It partitions the electron and spin densities to calculate net atomic charges and other properties like spin moments and bond orders.
 
