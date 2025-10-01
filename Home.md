@@ -18,6 +18,7 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 * [Density of States](https://github.com/Trebonius91/utils4VASP/wiki/Density-of-States)
 * [Band Structure](https://github.com/Trebonius91/utils4VASP/wiki/Band-Structure)
 * [Bader Charges](https://github.com/Trebonius91/utils4VASP/wiki/Bader-Charges)
+* [DDEC6 Charges](https://github.com/Trebonius91/utils4VASP/wiki/DDEC6-Charges)
 * [Core Level (Shifts)](https://github.com/Trebonius91/utils4VASP/wiki/Core-Level-(Shifts))
 * [Simulation of STM Images](https://github.com/Trebonius91/utils4VASP/wiki/Simulation-of-STM-Images)
 * [Charge Density Difference Plots](https://github.com/Trebonius91/utils4VASP/wiki/Charge-Density-Difference-Plots)
