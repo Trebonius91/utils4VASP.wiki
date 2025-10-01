@@ -2,7 +2,7 @@ Another possibility to calculate atomic partial charges with VASP is the **densi
 
 It partitions the electron and spin densities to calculate net atomic charges and other properties like spin moments and bond orders.
 
-The analysis can be done with the **Chargemol program**. It needs to be downloaded from the [Sourceforce website](https://sourceforge.net/projects/ddec/files/). There, choose the [chargemol_09_26_2017.zip](https://sourceforge.net/projects/ddec/files/chargemol_09_26_2017.zip/download) option. After downloading, unpack the archive and find the precompiled binaries in the `chargemol_FORTRAN_09_26_2017/compiled_binaries/linux` subfoder. Usually, these should work directly; if not (or you are on Windows), compile the Fortran source code.
+The analysis can be done with the **Chargemol program**. It needs to be downloaded from the [Sourceforce website](https://sourceforge.net/projects/ddec/files/). There, choose the `chargemol_09_26_2017.zip` option. After downloading, unpack the archive and find the precompiled binaries in the `chargemol_FORTRAN_09_26_2017/compiled_binaries/linux` subfoder. Usually, these should work directly; if not (or you are on Windows), compile the Fortran source code.
 
 The procedure for obtaining DDEC6 charges is similar to that for Bader charges. 
 Perform a usual single point calculation, with the same settings as for a [DOS calculation](https://github.com/Trebonius91/VASP4CLINT/wiki/Density-of-States). The `NEDOS` and `EMIN` as well as `EMAX` keywords can of course be ignored.
