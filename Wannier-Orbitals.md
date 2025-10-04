@@ -8,7 +8,7 @@ In this option, the user needs to specify a certain atomic (hydrogen-like) orbit
 The following keywords should be used and added to a [single point `INCAR` file](https://github.com/Trebonius91/utils4VASP/wiki/Singe-Point-Energy):
 
 * **`NBANDS = [number]`**             Number of used bands, depends on the system and unit cell!
-* **`LOCPROJ = [ion number] : [ang. mom. quantum number] : [Wannier orbital]`** Which Wannier orbital shall be placed where. An example is `LOCPROJ = 1 : sp3 : Hy 1 4`, where the mapping shall be done on sp3 hybrid orbitals on the first atom in the system. The orbitals shall be Hydrogen-like atomic orbitals (spherical harmonics), with a diffusivity of 4. Several atoms or different orbitals can be specified by adding several lines after the `=` sign of the command.
+* **`LOCPROJ = [ion number] : [ang. mom. quantum number] : [Wannier orbital]; (repeat...)`** Which Wannier orbital shall be placed where. An example is `LOCPROJ = 1 : sp3 : Hy 1 4`, where the mapping shall be done on sp3 hybrid orbitals on the first atom in the system. The orbitals shall be Hydrogen-like atomic orbitals (spherical harmonics), with a diffusivity of 4. Several atoms or different orbitals can be specified by adding several blocks, separated by ; signs.
 * **`LWRITE_WANPROJ = true.`** Write the Wannier orbital transformation matrix to disk.
 
 Note that the number of bands and the number of mapped orbitals is always identical, such that, if, e.g., `NBANDS = 4` is set, four orbitals of the kind specified in `LOCPROJ` will be generated.
