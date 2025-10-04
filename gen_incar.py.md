@@ -9,7 +9,7 @@ The following options are available (simply add the command line argument when i
 * **`-solvation`** A single point calculation with implicit solvation (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Implicit-Solvation) for details)
 * **`-dos`** A density of states calculation (orbital-resolved) (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Density-of-States) for details)
 * **`-band`** An electronic band structure calculation (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Band-Structure) for details)
-* **`-bader`** A Bader partial charge calculation (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Bader-Charges) for details)
+* **`-bader`** A Bader/DDEC6 partial charge calculation (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Bader-Charges) and [here](https://github.com/Trebonius91/utils4VASP/wiki/DDEC6-Charges) for details)
 * **`-wannier`** A localized Wannier orbital construction (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Wannier-Orbitals) for details)
 * **`-cls_is`** An initial state core level shift calculation (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Core-Level-(Shifts)) for details)
 * **`-cls_fs`** A final state core level shift calculation (see [here](https://github.com/Trebonius91/utils4VASP/wiki/Core-Level-(Shifts)) for details)
