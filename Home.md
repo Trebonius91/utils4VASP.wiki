@@ -19,6 +19,7 @@ The original [VASP Wiki](https://www.vasp.at/wiki/index.php/The_VASP_Manual) is 
 * [Band Structure](https://github.com/Trebonius91/utils4VASP/wiki/Band-Structure)
 * [Bader Charges](https://github.com/Trebonius91/utils4VASP/wiki/Bader-Charges)
 * [DDEC6 Charges](https://github.com/Trebonius91/utils4VASP/wiki/DDEC6-Charges)
+* [Wannier Orbitals](https://github.com/Trebonius91/utils4VASP/wiki/Wannier-Orbitals)
 * [Core Level (Shifts)](https://github.com/Trebonius91/utils4VASP/wiki/Core-Level-(Shifts))
 * [Simulation of STM Images](https://github.com/Trebonius91/utils4VASP/wiki/Simulation-of-STM-Images)
 * [Charge Density Difference Plots](https://github.com/Trebonius91/utils4VASP/wiki/Charge-Density-Difference-Plots)
