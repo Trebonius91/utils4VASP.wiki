@@ -20,7 +20,7 @@ The following keywords are appropriate:
 
 * **`NBANDS = [number]`**  Number of used bands, depends on the system and unit cell!
 * **`NUM_WANN = [number]`** Number of Wannier orbitals, can also be different from `NBANDS`
-* **`LSCDM = true`** Activate the SCDM method
+* **`LSCDM = .TRUE.`** Activate the SCDM method
 
 In cases, where the selected range of bands is not isolated from other bands, the SCDM Wannierization might become problematic. Then, a disentanglement can be done, by applying a weight function to the range of bands, by default a conjugated error function with a position and width to be determined:
 
