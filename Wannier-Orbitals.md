@@ -8,24 +8,23 @@ In this option, the user needs to specify a certain atomic (hydrogen-like) orbit
 The following keywords should be used and added to a [single point `INCAR` file](https://github.com/Trebonius91/utils4VASP/wiki/Singe-Point-Energy):
 
 * **`NBANDS = [number]`**             Number of used bands, depends on the system and unit cell!
-* **`LOCPROJ = [ion number] : [ang. mom. quantum number] : [Wannier orbital]`** Which Wannier orbital shall be placed where. An example is `LOCPROJ = 1 : sp3 : Hy 1 4`, where the mapping shall be donw on sp3 hybrid orbitals on the first atom in the system. The orbitals shall be Hydrogen-like atomic orbitals (spherical harmonics), with a diffusivity of 4. Several atoms or different orbitals can be specified by adding several lines after the `=` sign of the command.
+* **`LOCPROJ = [ion number] : [ang. mom. quantum number] : [Wannier orbital]`** Which Wannier orbital shall be placed where. An example is `LOCPROJ = 1 : sp3 : Hy 1 4`, where the mapping shall be done on sp3 hybrid orbitals on the first atom in the system. The orbitals shall be Hydrogen-like atomic orbitals (spherical harmonics), with a diffusivity of 4. Several atoms or different orbitals can be specified by adding several lines after the `=` sign of the command.
 * **`LWRITE_WANPROJ = true.`** Write the Wannier orbital transformation matrix to disk.
 
 Note that the number of bands and the number of mapped orbitals is always identical, such that, if, e.g., `NBANDS = 4` is set, four orbitals of the kind specified in `LOCPROJ` will be generated.
 
 ## SCDM method
 
-The  Selected-Columns-of-the-Density-Matrix (SCDM) method does not require explicit specification of the desired Wannier centers, but tries to localize a selected number of bands automatically to orthogonal Wannier functions. This is easier to set up and requires so chemical intuition, but trends to struggle for electronically complicated/entangled systems.
+The  Selected-Columns-of-the-Density-Matrix (SCDM) method does not require explicit specification of the desired Wannier centers, but tries to localize a selected number of bands automatically to orthogonal Wannier functions. This is easier to set up and requires no chemical intuition, but trends to struggle for electronically complicated/entangled systems and might not give atom-centered Wannier functions.
 The following keywords are appropriate:
-
 
 * **`NBANDS = [number]`**  Number of used bands, depends on the system and unit cell!
 * **`NUM_WANN = [number]`** Number of Wannier orbitals, can also be different from `NBANDS`
 * **`LSCDM = true`** Activate the SCDM method
 
-In cases, where the selected range of bands is not isolated from other bands, the SCDM Wannierization might become problematic. Then, a disantengement can be done, by applying a weight function to the range of bands, by default a conjugated error function with a position and width to be determined:
+In cases, where the selected range of bands is not isolated from other bands, the SCDM Wannierization might become problematic. Then, a disentanglement can be done, by applying a weight function to the range of bands, by default a conjugated error function with a position and width to be determined:
 
-* **`CUTOFF_TYPE = erfc`** Chose the `erfc` function.
+* **`CUTOFF_TYPE = erfc`** Choose the `erfc` function.
 * **`CUTOFF_MU = [value]`** Position of the weight function in eV, with respect to the Fermi level
 * **`CUTOFF_SIGMA = [value]`** Width of the weight function, in eV (how sharp the band "cutoff" shall be).
 
