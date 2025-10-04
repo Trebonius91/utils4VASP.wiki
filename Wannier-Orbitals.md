@@ -37,10 +37,13 @@ Wannier90 offers a Fortran interface to VASP. To be able to use this, the VASP c
 To apply Wannier90 automatically after the `LOCPORJ` or `SCDM` methods, just add the following lines to the respective INCAR:
 
 * **`LWANNIER90 = true`** Activates the communication with Wannier90
-* **`WANNIER90_WIN = "
-   dis_num_iter = 100
-   num_iter = 100
- "`** Wannier90 input file settings to be set explicitly (all others are set by VASP).
+* **`WANNIER90_WIN = // "
+   dis_num_iter = 100 //
+   num_iter = 100 //
+ "`** Wannier90 input file settings to be set explicitly (all others are set by VASP). (Here // means a new line) 
 
+If the disentanglement option shall be done for SCDM, set `dis_num_iter = 0`.
+
+Now, Wannier90 should be called directly by VASP during the calculation. Look into the [Wannier90 manual](https://raw.githubusercontent.com/wannier-developers/wannier90/v3.1.0/doc/compiled_docs/user_guide.pdf) for details.
 
 
