@@ -1,6 +1,6 @@
 The generation of Wannier orbitals is an important method to obtain spatially localized orbitals for periodic calculations with VASP, which can then by further interpreted or used for further evaluation calculations.
 A detailed description can be found in the [VASP Wiki](https://vasp.at/wiki/Constructing_Wannier_orbitals), here a short overview of how to do the most common calculation types is given. 
-A generic INCAR file with commented out keywords to the three options can be generated with `gen_incar.py -wannier` )[see Wiki page](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py)).
+A generic INCAR file with commented out keywords to the three options can be generated with `gen_incar.py -wannier` ([see Wiki page](https://github.com/Trebonius91/utils4VASP/wiki/gen_incar.py)).
 
 ## LOCPORJ method
 
