@@ -7,6 +7,7 @@ The options are (with links to the sections below):
 * **`-bader`** Evaluates a [Bader charge calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#bader-partial-charges).
 * **`-ddec6`** Evaluates a [DDEC6 charge calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#ddec6-partial-charges).
 * **`-pdos`** Evaluates a [partial density of states calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#partial-densities-of-states).
+* **`-band`** Evaluates a [band structure calculation]
 * **`-stm`** Performs the [generation of STM images](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#stm-image-generation) for surface slabs.
 * **`-cls`** Manages the setup and evaluation of [core level (shift) calculations](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#core-level-shift-calculations) for all atoms of an element.
 
@@ -80,6 +81,37 @@ Note that always **atoms and orbitals** must be chosen explicitly! Else, the pro
 
 After execution, the partial DOS of the chosen atoms and orbitals is written to file `dos_partial.dat`. If the calculation was **spin-polarized**, the file will contain two columns: alpha and beta. Further, a second file `dos_part_sum.dat` with the sum of both spins is written in that case. 
 Further, the total DOS is written to files `dos_total.dat` and `dos_tot_sum.dat` with the same logic as for the partial DOS.
+
+## Band structures
+
+Nice images of VASP band structures can be generated with this feature.
+Simply copy the `KPOINTS` and the `OUTCAR` file of the band structure calculation in a folder (or execute `analyze_dft` in the calculation folder).
+The first line of the KPOINTS file should contain the definition of the path in the usual nomenclature of the high-symmetry points after an initial word starting with k, for example:
+
+     k-points  L-G-X-U|K-G
+     20
+     line
+     reciprocal
+     0.50000  0.50000  0.50000    L
+     0.00000  0.00000  0.00000    G
+
+     0.00000  0.00000  0.00000    G
+     0.00000  0.50000  0.50000    X
+
+     0.00000  0.50000  0.50000    X
+     0.25000  0.62500  0.62500    U
+
+     0.37500  0.7500   0.37500    K
+     0.00000  0.00000  0.00000    G
+
+Points connected with lines should therefore appear twice (end point and following start point), while those with `|` should have different end and start points.
+
+If the `KPOINTS` file has the correct format, simply execute:
+
+     analyze_dft -band
+
+Now, a data file `band_structure.dat` is written, containing the reciprocal coordinates of the point, the band energies and occupations. A gnuplot file named `plot_band.gnu` is written as well and executed, resulting in the SVG file `band_structure.svg`. Here, the band structure is plotted in the usual way, with vertical lines indicating the symmetry points. Further, the orbital occupancies are shown as red points, where the size corresponds to the occupancy (0 to 2 for non-spinpolarized calculations).
+
 
 ## STM image generation
 
