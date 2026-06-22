@@ -7,7 +7,7 @@ The options are (with links to the sections below):
 * **`-bader`** Evaluates a [Bader charge calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#bader-partial-charges).
 * **`-ddec6`** Evaluates a [DDEC6 charge calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#ddec6-partial-charges).
 * **`-pdos`** Evaluates a [partial density of states calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#partial-densities-of-states).
-* **`-band`** Evaluates a [band structure calculation]
+* **`-band`** Evaluates a [band structure calculation](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#band-structures).
 * **`-stm`** Performs the [generation of STM images](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#stm-image-generation) for surface slabs.
 * **`-cls`** Manages the setup and evaluation of [core level (shift) calculations](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#core-level-shift-calculations) for all atoms of an element.
 
