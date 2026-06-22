@@ -43,4 +43,4 @@ Finally, the `KPOINTS` file should look something like this:
 In this file, two coordinates written in lines without empty line between them are always connected with a one-dimensional path for integration.
 If the single paths shall be connected, the coordinates of the first point in the second block must be the same as of the second point of the first point, and so forth. The number in the second line of the `KPOINTS` file (30 in this case) determines on how many points along one single line the band energies shall be calculated.
 
-After the calculation is finished, open `p4v` in the results folder and go to _DOS+bands -> Show -> DOS (or DOS and Bands)_
+After the calculation is finished, the results can be visualized with [analyze_dft](https://github.com/Trebonius91/utils4VASP/wiki/analyze_dft#band-structures).
